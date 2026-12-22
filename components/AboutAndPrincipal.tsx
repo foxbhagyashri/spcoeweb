@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { COLLEGE_INFO, VISION_MISSION } from "@/lib/spcoe-data";
 import { CheckBadgeIcon, GraduationCapIcon } from "./Icons";
 
@@ -10,18 +11,18 @@ export default function AboutAndPrincipal() {
   const [activeTab, setActiveTab] = useState<TabType>("overview");
 
   return (
-    <section id="about" className="py-16 bg-[#f4f9fb]">
+    <section id="about" className="py-16 bg-[#f6f7fa]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Left: About Institute + Vision & Mission Tabs */}
-          <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+          <div className="lg:col-span-7 bg-white rounded-xl p-6 sm:p-8 shadow-sm border border-slate-200">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#008db8]">
-                  About the Institute • Since 2009
+                <span className="text-xs font-bold uppercase tracking-widest text-[#178BAA]">
+                  About SPCOE • Since 2009
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0a2e8a] mt-1">
-                  Excellence in Education
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#083D6F] mt-1">
+                  {COLLEGE_INFO.tagline}
                 </h2>
               </div>
 
@@ -31,11 +32,10 @@ export default function AboutAndPrincipal() {
                     key={tab}
                     type="button"
                     onClick={() => setActiveTab(tab)}
-                    className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold capitalize transition-all ${
-                      activeTab === tab
-                        ? "bg-[#004b63] text-white shadow-sm"
-                        : "text-slate-600 hover:text-[#008db8]"
-                    }`}
+                    className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold capitalize transition-all ${activeTab === tab
+                      ? "bg-[#083D6F] text-white shadow-sm"
+                      : "text-slate-600 hover:text-[#083D6F]"
+                      }`}
                   >
                     {tab}
                   </button>
@@ -47,16 +47,16 @@ export default function AboutAndPrincipal() {
               <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
                   Established in 2009 and managed by{" "}
-                  <strong className="text-slate-900">
+                  <strong className="text-[#083D6F]">
                     {COLLEGE_INFO.trustName}
                   </strong>
                   ,{" "}
-                  <strong className="text-slate-900">
+                  <strong className="text-[#083D6F]">
                     {COLLEGE_INFO.name} ({COLLEGE_INFO.shortName})
                   </strong>{" "}
-                  at Dumbarwadi (Otur), Taluka Junnar, District Pune, is a
-                  premier technical institution dedicated to shaping competent
-                  and ethical engineering professionals.
+                  at Dumbarwadi (Otur), Taluka Junnar, District Pune, delivers
+                  outcome-based engineering education rooted in academic rigor
+                  and human values.
                 </p>
                 <p>
                   Approved by{" "}
@@ -67,38 +67,43 @@ export default function AboutAndPrincipal() {
                   <strong className="text-slate-900">
                     {COLLEGE_INFO.affiliation}
                   </strong>
-                  , the institute holds the prestigious{" "}
-                  <strong className="text-[#008db8]">
+                  , SPCOE holds the prestigious{" "}
+                  <strong className="text-[#083D6F]">
                     {COLLEGE_INFO.naacGrade}
                   </strong>{" "}
                   accreditation.
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-3 pt-2">
-                  <div className="p-4 rounded-xl bg-cyan-50/70 border border-cyan-200/80">
-                    <p className="text-xs font-bold uppercase text-[#008db8]">
-                      University Affiliation
+                  <Link
+                    href="/info/mandatory-disclosure"
+                    className="p-4 rounded-lg bg-[#f6f7fa] border border-slate-200 hover:border-[#083D6F] transition-colors"
+                  >
+                    <p className="text-xs font-bold uppercase text-[#178BAA]">
+                      Mandatory Disclosure
                     </p>
-                    <p className="text-sm font-semibold text-[#0a2e8a] mt-1">
-                      Savitribai Phule Pune University (SPPU)
+                    <p className="text-sm font-semibold text-[#083D6F] mt-1">
+                      AICTE, DTE &amp; SPPU Approvals →
                     </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-cyan-50/70 border border-cyan-200/80">
-                    <p className="text-xs font-bold uppercase text-[#008db8]">
-                      CAP Admission Code
+                  </Link>
+                  <Link
+                    href="/info/governing-body"
+                    className="p-4 rounded-lg bg-[#f6f7fa] border border-slate-200 hover:border-[#083D6F] transition-colors"
+                  >
+                    <p className="text-xs font-bold uppercase text-[#178BAA]">
+                      Governance &amp; Trust
                     </p>
-                    <p className="text-sm font-semibold text-[#0a2e8a] mt-1">
-                      DTE Code: {COLLEGE_INFO.dteCode} (Inst.{" "}
-                      {COLLEGE_INFO.instituteCode})
+                    <p className="text-sm font-semibold text-[#083D6F] mt-1">
+                      Leadership &amp; Statutory Cells →
                     </p>
-                  </div>
+                  </Link>
                 </div>
               </div>
             )}
 
             {activeTab === "vision" && (
-              <div className="p-6 rounded-xl bg-cyan-50 border-l-4 border-[#008db8] space-y-3">
-                <h3 className="font-serif text-lg font-bold text-[#0a2e8a]">
+              <div className="p-6 rounded-lg bg-[#f6f7fa] border-l-4 border-[#083D6F] space-y-3">
+                <h3 className="font-serif text-lg font-bold text-[#083D6F]">
                   Our Institutional Vision
                 </h3>
                 <p className="text-slate-700 leading-relaxed text-base">
@@ -109,16 +114,16 @@ export default function AboutAndPrincipal() {
 
             {activeTab === "mission" && (
               <div className="space-y-3">
-                <h3 className="font-serif text-lg font-bold text-[#0a2e8a]">
+                <h3 className="font-serif text-lg font-bold text-[#083D6F]">
                   Our Mission Pillars
                 </h3>
                 <ul className="space-y-3">
                   {VISION_MISSION.mission.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200"
+                      className="flex items-start gap-3 p-3.5 rounded-lg bg-[#f6f7fa] border border-slate-200"
                     >
-                      <CheckBadgeIcon className="w-5 h-5 text-[#15803d] shrink-0 mt-0.5" />
+                      <CheckBadgeIcon className="w-5 h-5 text-[#083D6F] shrink-0 mt-0.5" />
                       <span className="text-sm sm:text-base text-slate-700 leading-relaxed">
                         {item}
                       </span>
@@ -129,17 +134,17 @@ export default function AboutAndPrincipal() {
             )}
           </div>
 
-          {/* Right: Principal's Desk */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#003647] via-[#004b63] to-[#0a2e8a] text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-400/15 rounded-bl-full" />
+          {/* Right: Principal's Desk (#083D6F Deep Academic Blue) */}
+          <div className="lg:col-span-5 bg-[#083D6F] text-white rounded-xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#F7D117]/15 rounded-bl-full" />
 
             <div className="relative space-y-5">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center text-cyan-200 shrink-0">
+                <div className="w-16 h-16 rounded-xl bg-[#F7D117] text-[#083D6F] flex items-center justify-center shrink-0">
                   <GraduationCapIcon className="w-9 h-9" />
                 </div>
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#F7D117]">
                     From the Principal&apos;s Desk
                   </span>
                   <h3 className="font-serif text-xl font-bold text-white mt-0.5">
@@ -151,18 +156,18 @@ export default function AboutAndPrincipal() {
                 </div>
               </div>
 
-              <blockquote className="text-slate-100 text-sm sm:text-base leading-relaxed italic border-l-2 border-cyan-300 pl-4">
+              <blockquote className="text-slate-100 text-sm sm:text-base leading-relaxed italic border-l-2 border-[#F7D117] pl-4">
                 “{COLLEGE_INFO.principal.message}”
               </blockquote>
 
               <div className="pt-3 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
                 <span>{COLLEGE_INFO.principal.designation}</span>
-                <a
-                  href="#enquiry"
-                  className="text-cyan-300 font-semibold hover:underline"
+                <Link
+                  href="/info/principal-message"
+                  className="text-[#F7D117] font-semibold hover:underline"
                 >
-                  Contact Office →
-                </a>
+                  Read Full Message →
+                </Link>
               </div>
             </div>
           </div>

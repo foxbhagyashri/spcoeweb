@@ -3,167 +3,283 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { COLLEGE_INFO, TICKER_UPDATES } from "@/lib/spcoe-data";
+import { COLLEGE_INFO, NAV_MENUS, TICKER_UPDATES } from "@/lib/spcoe-data";
 import { PhoneIcon, MailIcon, MenuIcon, CloseIcon } from "./Icons";
-
-const NAV_LINKS = [
-  { label: "Home", href: "#top" },
-  { label: "About Us", href: "#about" },
-  { label: "Programs", href: "#programs" },
-  { label: "Notices", href: "#notices" },
-  { label: "Placements", href: "#placements" },
-  { label: "Campus Life", href: "#facilities" },
-  { label: "Contact", href: "#enquiry" },
-];
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMobileMenu, setOpenMobileMenu] = useState<string | null>(null);
 
   return (
     <header id="top" className="sticky top-0 z-50 w-full shadow-md">
-      {/* Top Utility Bar */}
-      <div className="bg-[#003647] text-slate-100 text-xs border-b border-cyan-400/20">
+      {/* 01 Top Information Bar (#083D6F Deep Academic Blue) */}
+      <div className="bg-[#05294c] text-slate-100 text-xs border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-4">
+            <span className="font-bold text-[#F7D117]">
+              DTE CAP Code: {COLLEGE_INFO.dteCode}
+            </span>
+            <span className="hidden sm:inline text-white/30">|</span>
             <a
               href={`tel:${COLLEGE_INFO.rawPhone}`}
-              className="flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+              className="flex items-center gap-1.5 hover:text-[#F7D117] transition-colors"
             >
-              <PhoneIcon className="w-3.5 h-3.5 text-cyan-300" />
+              <PhoneIcon className="w-3.5 h-3.5 text-[#F7D117]" />
               <span>{COLLEGE_INFO.phone}</span>
             </a>
             <a
               href={`mailto:${COLLEGE_INFO.email}`}
-              className="hidden sm:flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+              className="hidden md:flex items-center gap-1.5 hover:text-[#F7D117] transition-colors"
             >
-              <MailIcon className="w-3.5 h-3.5 text-cyan-300" />
+              <MailIcon className="w-3.5 h-3.5 text-[#F7D117]" />
               <span>{COLLEGE_INFO.email}</span>
             </a>
-            <span className="hidden md:inline-flex items-center gap-1.5 text-cyan-200 font-semibold">
-              Since 2009 • DTE Code: {COLLEGE_INFO.dteCode} •{" "}
-              {COLLEGE_INFO.naacGrade}
-            </span>
           </div>
 
           <div className="flex items-center gap-3 text-[11px] sm:text-xs">
-            <a
-              href="#statutory"
-              className="hover:text-cyan-300 transition-colors"
+            <Link
+              href="/info/iqac"
+              className="hover:text-[#F7D117] transition-colors"
             >
-              IQAC / NAAC
-            </a>
+              IQAC
+            </Link>
             <span className="text-white/25">|</span>
-            <a
-              href="#statutory"
-              className="hover:text-cyan-300 transition-colors"
+            <Link
+              href="/info/anti-ragging"
+              className="hover:text-[#F7D117] transition-colors"
             >
               Anti-Ragging
-            </a>
+            </Link>
             <span className="text-white/25">|</span>
-            <a
-              href="#statutory"
-              className="hover:text-cyan-300 transition-colors"
+            <Link
+              href="/info/online-grievance-redressal"
+              className="hover:text-[#F7D117] transition-colors"
             >
-              Grievance Cell
-            </a>
-            <span className="hidden sm:inline text-white/25">|</span>
-            <a
-              href="#enquiry"
-              className="hidden sm:inline font-semibold text-cyan-300 hover:text-cyan-200"
-            >
-              CAP 2026–27
-            </a>
+              Grievance Redressal
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
-      <div className="bg-white border-b border-cyan-900/10">
-        <div className=" px-4 sm:px-6 py-2.5 flex items-center justify-between">
-          {/* Official SPCOE Logo & College Name */}
-          <Link href="/" className="flex items-center gap-3 group min-w-0">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center shrink-0 p-0.5 shadow-xs border border-cyan-700/20 group-hover:scale-105 transition-transform">
+      {/* 02 Main Navigation Bar (White with #083D6F navigation & dropdowns) */}
+      <div className="bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+          {/* Official SPCOE Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group min-w-0 shrink">
+            <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white flex items-center justify-center shrink-0 p-0.5 shadow-xs border border-[#083D6F]/15">
               <Image
                 src="/images/spcoe-logo.png"
                 alt="Sharadchandra Pawar College of Engineering Official Logo"
-                width={64}
-                height={64}
+                width={52}
+                height={52}
                 priority
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="min-w-0">
-              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#008db8] truncate">
-                {COLLEGE_INFO.trustName}
+            <div className="min-w-0 max-w-[190px] sm:max-w-[260px] xl:max-w-[200px] 2xl:max-w-[270px]">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#178BAA] truncate">
+                {COLLEGE_INFO.shortName} • Since 2009
               </p>
-              <h1 className="font-serif text-sm sm:text-base lg:text-lg font-bold text-[#0a2e8a] leading-tight truncate">
+              <p className="font-serif text-xs sm:text-sm xl:text-[15px] font-bold text-[#083D6F] leading-tight truncate">
                 {COLLEGE_INFO.name}
-              </h1>
-              <p className="text-[11px] text-slate-600 truncate">
-                {COLLEGE_INFO.locationTag} • Excellence in Education
+              </p>
+              <p className="hidden sm:block text-[10.5px] text-slate-500 truncate">
+                {COLLEGE_INFO.locationTag} • {COLLEGE_INFO.naacGrade}
               </p>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-[#008db8] hover:bg-cyan-50 rounded-lg transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#enquiry"
-              className="ml-2 px-4 py-2.5 rounded-lg bg-[#008db8] hover:bg-[#007396] text-white text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+          {/* Desktop Navigation with Dropdowns */}
+          <nav
+            aria-label="Main Navigation"
+            className="hidden xl:flex items-center gap-0.5 shrink-0"
+          >
+            {NAV_MENUS.map((menu, menuIdx) => {
+              const alignRight = menuIdx >= NAV_MENUS.length - 2;
+              return (
+                <div key={menu.label} className="relative group">
+                  <Link
+                    href={menu.href}
+                    className="inline-flex items-center gap-1 px-2 py-2 text-[13px] font-semibold text-[#083D6F] hover:text-[#0D92FF] hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap"
+                  >
+                    <span>{menu.label}</span>
+                    {menu.items && (
+                      <svg
+                        className="w-3 h-3 opacity-70"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2.2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                        />
+                      </svg>
+                    )}
+                  </Link>
+
+                  {/* First-Level Dropdown */}
+                  {menu.items && (
+                    <div
+                      className={`invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute ${alignRight ? "right-0" : "left-0"
+                        } top-full pt-1.5 z-50 min-w-[240px]`}
+                    >
+                      <div className="bg-white rounded-lg shadow-xl border border-slate-200 py-1.5">
+                        {menu.items.map((sub) => (
+                          <div key={sub.label} className="relative group/sub">
+                            <Link
+                              href={sub.href}
+                              className="flex items-center justify-between px-4 py-2 text-[13px] font-medium text-slate-700 hover:bg-[#083D6F] hover:text-white transition-colors"
+                            >
+                              <span>{sub.label}</span>
+                              {sub.children && (
+                                <svg
+                                  className="w-3.5 h-3.5 opacity-70"
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                  strokeWidth={2.2}
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                                  />
+                                </svg>
+                              )}
+                            </Link>
+
+                            {/* Second-Level Flyout (Mandatory Disclosure / Statutory Committees) */}
+                            {sub.children && (
+                              <div className="invisible opacity-0 group-hover/sub:visible group-hover/sub:opacity-100 transition-all duration-150 absolute left-full top-0 pl-1 z-50 min-w-[240px]">
+                                <div className="bg-white rounded-lg shadow-xl border border-slate-200 py-1.5">
+                                  {sub.children.map((child) => (
+                                    <Link
+                                      key={child.label}
+                                      href={child.href}
+                                      className="block px-4 py-2 text-[13px] font-medium text-slate-700 hover:bg-[#083D6F] hover:text-white transition-colors"
+                                    >
+                                      {child.label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {/* Primary CTA per Brand Guidelines: Yellow Fill (#F7D117) + Blue Text (#083D6F) */}
+            <Link
+              href="/#enquiry"
+              className="ml-1.5 px-3.5 py-2 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] text-[13px] font-bold shadow-xs transition-colors whitespace-nowrap"
             >
-              Admission Enquiry
-            </a>
+              Apply Now
+            </Link>
           </nav>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            className="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-cyan-50"
-          >
-            {mobileOpen ? <CloseIcon /> : <MenuIcon />}
-          </button>
+          {/* Mobile / Tablet Menu Toggle */}
+          <div className="flex items-center gap-2 xl:hidden">
+            <Link
+              href="/#enquiry"
+              className="hidden sm:inline-block px-3.5 py-2 rounded-md bg-[#F7D117] text-[#083D6F] text-xs font-bold"
+            >
+              Apply Now
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="p-2 rounded-md text-[#083D6F] hover:bg-slate-100"
+            >
+              {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile / Tablet Accordion Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-[#008db8]"
-              >
-                {item.label}
-              </a>
+          <div className="xl:hidden border-t border-slate-200 bg-white max-h-[75vh] overflow-y-auto px-4 py-3 space-y-1">
+            {NAV_MENUS.map((menu) => (
+              <div key={menu.label} className="border-b border-slate-100 pb-1">
+                {menu.items ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenMobileMenu(
+                          openMobileMenu === menu.label ? null : menu.label
+                        )
+                      }
+                      className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-bold text-[#083D6F]"
+                    >
+                      <span>{menu.label}</span>
+                      <span>{openMobileMenu === menu.label ? "−" : "+"}</span>
+                    </button>
+                    {openMobileMenu === menu.label && (
+                      <div className="pl-4 pb-2 space-y-1">
+                        {menu.items.map((sub) => (
+                          <div key={sub.label}>
+                            <Link
+                              href={sub.href}
+                              onClick={() => setMobileOpen(false)}
+                              className="block px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-[#083D6F]"
+                            >
+                              {sub.label}
+                            </Link>
+                            {sub.children && (
+                              <div className="pl-4 space-y-1 border-l border-slate-200 ml-3">
+                                {sub.children.map((child) => (
+                                  <Link
+                                    key={child.label}
+                                    href={child.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="block px-2 py-1 text-xs text-slate-600 hover:text-[#083D6F]"
+                                  >
+                                    {child.label}
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <Link
+                    href={menu.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="block px-3 py-2.5 text-sm font-bold text-[#083D6F]"
+                  >
+                    {menu.label}
+                  </Link>
+                )}
+              </div>
             ))}
-            <a
-              href="#enquiry"
+            <Link
+              href="/#enquiry"
               onClick={() => setMobileOpen(false)}
-              className="block mt-2 text-center px-4 py-2.5 rounded-lg bg-[#008db8] text-white text-sm font-bold"
+              className="block mt-3 text-center px-4 py-2.5 rounded-md bg-[#F7D117] text-[#083D6F] text-sm font-bold"
             >
-              Admission Enquiry 2026–27
-            </a>
+              Apply Now / Admission Enquiry
+            </Link>
           </div>
         )}
       </div>
 
-      {/* Live Announcement Ticker */}
-      <div className="bg-[#004b63] text-white text-xs sm:text-sm border-b border-cyan-400/30 overflow-hidden">
+      {/* 04 Important Announcements Ticker (#083D6F Deep Academic Blue) */}
+      <div className="bg-[#083D6F] text-white text-xs sm:text-sm border-b border-[#F7D117]/40 overflow-hidden">
         <div className="max-w-7xl mx-auto flex items-center">
-          <span className="bg-[#0a2e8a] text-white font-bold uppercase tracking-wider text-[11px] px-3 sm:px-4 py-2 shrink-0 z-10 border-r border-cyan-400/30">
-            Updates
+          <span className="bg-[#F7D117] text-[#083D6F] font-extrabold uppercase tracking-wider text-[11px] px-3 sm:px-4 py-2 shrink-0 z-10">
+            Announcements
           </span>
           <div className="overflow-hidden flex-1 py-2">
             <div className="animate-marquee gap-12 whitespace-nowrap px-4">
@@ -172,7 +288,7 @@ export default function Header() {
                   key={idx}
                   className="inline-flex items-center gap-2 text-slate-100"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-300" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F7D117]" />
                   {text}
                 </span>
               ))}

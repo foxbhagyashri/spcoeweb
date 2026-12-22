@@ -2,45 +2,88 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { COLLEGE_INFO, KEY_METRICS } from "@/lib/spcoe-data";
 import { ArrowRightIcon, CheckBadgeIcon, MapPinIcon } from "./Icons";
 
 interface HeroSlide {
   id: string;
+  tabLabel: string;
+  tabSummary: string;
   image: string;
   alt: string;
   eyebrow: string;
   headline: string;
   subtext: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
 }
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "campus",
+    id: "scholarships",
+    tabLabel: "Scholarships",
+    tabSummary: "MahaDBT, EBC, OBC, SC/ST, VJNT & Minority Fee Schemes",
     image: "/images/hero-campus.jpg",
-    alt: "Sharadchandra Pawar College of Engineering green campus and academic building at Otur, Pune",
-    eyebrow: `${COLLEGE_INFO.trustName} • Since 2009`,
-    headline: COLLEGE_INFO.name,
+    alt: "Sharadchandra Pawar College of Engineering campus at Otur, Pune",
+    eyebrow: `Scholarships & Admissions 2026–27 • DTE Code ${COLLEGE_INFO.dteCode}`,
+    headline: "Your Future Starts Here — Scholarships & Financial Aid",
     subtext:
-      "Empowering future-ready engineers through outcome-based technical education, modern laboratories, and strong ethical values in Pune District.",
+      "Full Maharashtra State Government scholarship facilitation (EBC / Rajarshi Shahu Maharaj, OBC, SC/ST, VJNT, Minority) and FRA-approved fee transparency.",
+    primaryCta: { label: "Explore Scholarships & Fees", href: "/info/fee-structure" },
+    secondaryCta: { label: "Admission Enquiry", href: "/#enquiry" },
   },
   {
-    id: "labs",
+    id: "placements",
+    tabLabel: "Placements",
+    tabSummary: "Capgemini, Wipro, TCS, Infosys, HP & T&P Grooming",
     image: "/images/hero-labs.jpg",
-    alt: "Students and faculty collaborating in SPCOE AI, Computer, and Electronics Engineering laboratory",
-    eyebrow: "Industry-Aligned Innovation",
-    headline: "Cutting-Edge AI, Computing & Core Engineering Labs",
+    alt: "Students preparing for technical placements in SPCOE laboratory",
+    eyebrow: "Training & Placement Cell • Learn Today, Lead Tomorrow",
+    headline: "Career-Focused Placements & Industry Readiness",
     subtext:
-      "Hands-on project mentorship across Computer Engineering, AI & Machine Learning, Electronics & Telecommunication, and Mechanical Engineering.",
+      "Structured aptitude training, coding bootcamps, GD & mock interviews coordinated by our T&P Cell, connecting students with leading IT and core recruiters.",
+    primaryCta: { label: "Explore Placements", href: "/#placements" },
+    secondaryCta: { label: "Industry Cell (IIIC)", href: "/info/institution-industry-cell" },
   },
   {
-    id: "library",
+    id: "programs",
+    tabLabel: "Academic Programs",
+    tabSummary: "B.E./B.Tech (Comp, AI & ML, E&TC, Mech), M.E. & MCA",
+    image: "/images/hero-labs.jpg",
+    alt: "SPCOE students working in AI, Computer, and Electronics Engineering labs",
+    eyebrow: "Academic Programs • SPPU Affiliated & AICTE Approved",
+    headline: "Discover Your Engineering Path (UG & PG)",
+    subtext:
+      "7 degree programs: B.E./B.Tech in Computer, AI & ML, E&TC, and Mechanical Engineering; M.E. in Computer & VLSI; and Postgraduate MCA.",
+    primaryCta: { label: "Explore Programs", href: "/#programs" },
+    secondaryCta: { label: "Academic Calendar", href: "/info/academic-calendar" },
+  },
+  {
+    id: "facilities",
+    tabLabel: "Campus Facilities",
+    tabSummary: "Central Library, 200+ Hostel Capacity, Wi-Fi & Sports",
     image: "/images/hero-library.jpg",
     alt: "SPCOE Central Library and Digital Learning Hub with sunlit reading spaces",
-    eyebrow: "Academic & Research Excellence",
-    headline: "Central Library, Digital Hub & 200+ Hostel Campus",
+    eyebrow: "Campus Facilities • Experience Learning Beyond Classrooms",
+    headline: "Modern Library, Labs, Hostels & Sports Campus",
     subtext:
-      "Rich print & digital journal collections, high-speed campus Wi-Fi, and dedicated boys & girls hostels supporting focused student life.",
+      "Separate boys & girls hostels (200+ seats), print & e-journal Central Library, high-speed campus Wi-Fi, seminar halls, gymkhana, and NSS.",
+    primaryCta: { label: "Explore Campus", href: "/#campus" },
+    secondaryCta: { label: "Hostel Details", href: "/info/hostel" },
+  },
+  {
+    id: "usps",
+    tabLabel: "College USPs",
+    tabSummary: "NAAC ‘A’ Grade • Since 2009 • DTE Code 06322 • OBE",
+    image: "/images/hero-campus.jpg",
+    alt: "SPCOE green residential campus in Pune District",
+    eyebrow: "College USPs (Unique Selling Points) • Since 2009",
+    headline: "NAAC Grade ‘A’ Accredited Engineering Excellence",
+    subtext:
+      "Outcome-Based Education (OBE), dedicated mentor-mentee guidance, strong industry-institute interaction, and a serene residential campus in Pune District.",
+    primaryCta: { label: "Why SPCOE", href: "/#about" },
+    secondaryCta: { label: "Accreditations", href: "/#accreditations" },
   },
 ];
 
@@ -70,19 +113,20 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative bg-[#003647] text-white overflow-hidden"
+      className="relative bg-[#083D6F] text-white overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-roledescription="carousel"
-      aria-label="SPCOE Campus Highlights"
+      aria-label="SPCOE Highlights"
     >
       {/* Background Image Slider */}
-      <div className="relative min-h-[540px] lg:min-h-[600px] flex items-center">
+      <div className="relative min-h-[540px] lg:min-h-[590px] flex items-center">
         {HERO_SLIDES.map((slide, idx) => (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${idx === activeIndex ? "opacity-100 z-0" : "opacity-0 z-0"
-              }`}
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+              idx === activeIndex ? "opacity-100 z-0" : "opacity-0 z-0"
+            }`}
             aria-hidden={idx !== activeIndex}
           >
             <Image
@@ -96,130 +140,122 @@ export default function HeroSection() {
           </div>
         ))}
 
-        {/* Logo-Matched Deep Teal & Royal Blue Gradient Overlay */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#003647]/95 via-[#004b63]/80 to-[#0a2e8a]/60" />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#003647]/85 via-transparent to-[#003647]/35" />
+        {/* Deep Academic Blue (#083D6F) Overlay */}
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#05294c]/95 via-[#083D6F]/85 to-[#083D6F]/65" />
 
         {/* Foreground Content */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-24 lg:pt-16 lg:pb-28">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-14 lg:pb-22">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
             {/* Left Slide Content */}
             <div className="lg:col-span-7 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#008db8]/30 border border-cyan-300/50 text-cyan-200 text-xs font-bold tracking-wide backdrop-blur-xs">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7D117] text-[#083D6F] text-xs font-extrabold tracking-wide">
                   <CheckBadgeIcon className="w-4 h-4" />
-                  {COLLEGE_INFO.naacGrade} Accredited
+                  {COLLEGE_INFO.naacGrade}
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-slate-100 text-xs font-semibold backdrop-blur-xs">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
                   AICTE Approved • SPPU Affiliated
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-slate-100 text-xs font-semibold backdrop-blur-xs">
-                  DTE Code: {COLLEGE_INFO.dteCode}
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
+                  DTE CAP Code: {COLLEGE_INFO.dteCode}
                 </span>
               </div>
 
-              <div className="space-y-2.5">
-                <p className="text-cyan-300 text-xs sm:text-sm font-bold uppercase tracking-widest">
-                  {currentSlide.eyebrow}
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white drop-shadow-sm">
-                  {currentSlide.headline}
-                </h2>
-                <p className="flex items-center gap-2 text-slate-200 text-sm sm:text-base">
-                  <MapPinIcon className="w-4 h-4 text-cyan-300 shrink-0" />
-                  <span>{COLLEGE_INFO.locationTag}</span>
-                </p>
-              </div>
+              <p className="text-[#F7D117] text-xs sm:text-sm font-bold uppercase tracking-widest">
+                {currentSlide.eyebrow}
+              </p>
+
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[48px] font-bold leading-tight text-white">
+                {currentSlide.headline}
+              </h1>
+
+              <p className="flex items-center gap-2 text-slate-200 text-sm sm:text-base">
+                <MapPinIcon className="w-4 h-4 text-[#F7D117] shrink-0" />
+                <span>
+                  {COLLEGE_INFO.trustName} {COLLEGE_INFO.name},{" "}
+                  {COLLEGE_INFO.locationTag}
+                </span>
+              </p>
 
               <p className="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl">
                 {currentSlide.subtext}
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href="#programs"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#008db8] hover:bg-[#00a3d1] text-white font-bold text-sm sm:text-base shadow-lg shadow-cyan-950/40 transition-all"
+                <Link
+                  href={currentSlide.primaryCta.href}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] font-bold text-sm sm:text-base shadow-md transition-all"
                 >
-                  <span>Explore Programs</span>
+                  <span>{currentSlide.primaryCta.label}</span>
                   <ArrowRightIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href="#enquiry"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm sm:text-base backdrop-blur-xs transition-all"
+                </Link>
+                <Link
+                  href={currentSlide.secondaryCta.href}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-transparent hover:bg-white/10 border-2 border-white text-white font-semibold text-sm sm:text-base transition-all"
                 >
-                  <span>Admission Enquiry 2026–27</span>
-                </a>
+                  <span>{currentSlide.secondaryCta.label}</span>
+                </Link>
               </div>
             </div>
 
-            {/* Right Institutional Highlight Card */}
+            {/* Right: Interactive 5 Key Pillars Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#003647]/85 backdrop-blur-md border border-cyan-300/25 p-6 sm:p-7 shadow-2xl space-y-5">
-                <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-cyan-300 font-bold">
-                      Admissions Portal
-                    </p>
-                    <h3 className="font-serif text-xl font-bold text-white mt-0.5">
-                      B.E. • M.E. • MCA
-                    </h3>
-                  </div>
-                  <span className="px-3 py-1 rounded-md bg-[#008db8] text-white text-xs font-extrabold">
-                    2026–27
+              <div className="rounded-xl bg-[#05294c]/85 backdrop-blur-md border border-white/20 p-5 sm:p-6 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-white/15 pb-3 mb-3">
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#F7D117]">
+                    SPCOE Key Pillars
+                  </p>
+                  <span className="text-[11px] text-slate-300">
+                    Click to preview
                   </span>
                 </div>
 
-                <ul className="space-y-3 text-sm text-slate-100">
-                  <li className="flex items-start gap-2.5">
-                    <CheckBadgeIcon className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" />
-                    <span>
-                      <strong>4 UG Engineering Branches:</strong> Computer, AI &amp;
-                      ML, E&amp;TC, and Mechanical Engineering
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckBadgeIcon className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" />
-                    <span>
-                      <strong>3 PG Programs:</strong> M.E. Computer, M.E. VLSI &amp;
-                      Embedded Systems, and MCA
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckBadgeIcon className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Centralized CAP Code:</strong> {COLLEGE_INFO.dteCode}{" "}
-                      (Institute Code: {COLLEGE_INFO.instituteCode})
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckBadgeIcon className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Campus Facilities:</strong> Central Library, 200+
-                      Hostel Seats, Wi-Fi &amp; T&amp;P Cell
-                    </span>
-                  </li>
-                </ul>
-
-                <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
-                  <span>Admission Helpline: {COLLEGE_INFO.phone}</span>
-                  <a
-                    href="#notices"
-                    className="text-cyan-300 font-semibold hover:underline"
-                  >
-                    View Notices →
-                  </a>
+                <div className="space-y-2">
+                  {HERO_SLIDES.map((pillar, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={pillar.id}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        className={`w-full text-left px-3.5 py-2.5 rounded-lg border transition-all flex items-start justify-between gap-3 ${
+                          isActive
+                            ? "bg-[#F7D117] text-[#083D6F] border-[#F7D117] shadow-sm"
+                            : "bg-white/5 hover:bg-white/15 text-white border-white/10"
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <p className="font-bold text-sm leading-snug">
+                            {pillar.tabLabel}
+                          </p>
+                          <p
+                            className={`text-xs mt-0.5 truncate ${
+                              isActive ? "text-[#05294c]" : "text-slate-300"
+                            }`}
+                          >
+                            {pillar.tabSummary}
+                          </p>
+                        </div>
+                        <ArrowRightIcon
+                          className={`w-4 h-4 shrink-0 mt-1 ${
+                            isActive ? "text-[#083D6F]" : "text-[#F7D117]"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Slider Controls: Prev / Next & Dots */}
+        {/* Slider Controls */}
         <button
           type="button"
           onClick={goPrev}
           aria-label="Previous slide"
-          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[#003647]/75 hover:bg-[#008db8] border border-white/25 text-white items-center justify-center transition-colors backdrop-blur-xs"
+          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[#05294c]/75 hover:bg-[#F7D117] hover:text-[#083D6F] border border-white/30 text-white items-center justify-center transition-colors"
         >
           <svg
             className="w-5 h-5"
@@ -240,7 +276,7 @@ export default function HeroSection() {
           type="button"
           onClick={goNext}
           aria-label="Next slide"
-          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[#003647]/75 hover:bg-[#008db8] border border-white/25 text-white items-center justify-center transition-colors backdrop-blur-xs"
+          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[#05294c]/75 hover:bg-[#F7D117] hover:text-[#083D6F] border border-white/30 text-white items-center justify-center transition-colors"
         >
           <svg
             className="w-5 h-5"
@@ -258,43 +294,39 @@ export default function HeroSection() {
         </button>
 
         {/* Slide Indicator Dots */}
-        <div className="absolute bottom-16 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
           {HERO_SLIDES.map((slide, idx) => (
             <button
               key={slide.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              aria-label={`Go to slide ${idx + 1}: ${slide.headline}`}
-              className={`h-2.5 rounded-full transition-all ${idx === activeIndex
-                ? "w-8 bg-cyan-300"
-                : "w-2.5 bg-white/50 hover:bg-white/80"
-                }`}
+              aria-label={`Go to slide ${idx + 1}: ${slide.tabLabel}`}
+              className={`h-1.5 rounded-full transition-all ${
+                idx === activeIndex
+                  ? "w-9 bg-[#F7D117]"
+                  : "w-6 bg-white/40 hover:bg-white/75"
+              }`}
             />
           ))}
         </div>
       </div>
 
-      {/* Overlapping Key Metrics Ribbon */}
-      <div className="relative z-20 bg-[#f4f9fb] pt-0 pb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 -mt-12">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {KEY_METRICS.map((metric) => (
-              <div
-                key={metric.label}
-                className="bg-white rounded-xl p-5 shadow-md border border-slate-200/80 border-t-4 border-t-[#008db8] mt-15"
-              >
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  {metric.label}
-                </p>
-                <p className="font-serif text-2xl sm:text-3xl font-bold text-[#0a2e8a] mt-1">
-                  {metric.value}
-                </p>
-                <p className="text-xs text-[#008db8] font-semibold mt-1">
-                  {metric.sub}
-                </p>
-              </div>
-            ))}
-          </div>
+      {/* 2. USP / Key Facts Strip (Matching HTML Layout) */}
+      <div className="bg-white border-y border-slate-200 text-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          {KEY_METRICS.map((metric) => (
+            <article key={metric.label} className="p-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {metric.label}
+              </p>
+              <p className="font-serif text-2xl sm:text-3xl font-bold text-[#083D6F] mt-1">
+                {metric.value}
+              </p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                {metric.sub}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f9fb;
-  --foreground: #0b2239;
-  --brand-deep: #003647;
-  --brand-royal: #0a2e8a;
-  --brand-cyan: #008db8;
-  --brand-cyan-light: #00a8d6;
-  --brand-crimson: #991b1b;
-  --brand-emerald: #15803d;
+  --background: #f6f7fa;
+  --foreground: #0f172a;
+  --spcoe-blue: #083d6f;
+  --spcoe-blue-dark: #05294c;
+  --spcoe-yellow: #f7d117;
+  --spcoe-yellow-hover: #e5bf0d;
+  --spcoe-cyan: #00b1d5;
+  --spcoe-teal: #178baa;
+  --spcoe-bright-blue: #0d92ff;
+  --spcoe-orange: #ff7a0d;
 }
 
 @theme inline {
@@ -21,12 +23,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 @keyframes marquee-scroll {
