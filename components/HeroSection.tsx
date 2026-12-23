@@ -113,7 +113,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative bg-[#083D6F] text-white overflow-hidden"
+      className="relative bg-[#0E5BA8] text-white overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-roledescription="carousel"
@@ -140,8 +140,8 @@ export default function HeroSection() {
           </div>
         ))}
 
-        {/* Deep Academic Blue (#083D6F) Overlay */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#05294c]/95 via-[#083D6F]/85 to-[#083D6F]/65" />
+        {/* Light Academic Blue Overlay */}
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#083D6F]/75 via-[#0E5BA8]/55 to-[#178BAA]/25" />
 
         {/* Foreground Content */}
         <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-14 lg:pb-22">
@@ -200,7 +200,7 @@ export default function HeroSection() {
 
             {/* Right: Interactive 5 Key Pillars Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-xl bg-[#05294c]/85 backdrop-blur-md border border-white/20 p-5 sm:p-6 shadow-2xl">
+              <div className="rounded-xl bg-[#083D6F]/65 backdrop-blur-md border border-white/25 p-5 sm:p-6 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-white/15 pb-3 mb-3">
                   <p className="text-xs font-bold uppercase tracking-widest text-[#F7D117]">
                     SPCOE Key Pillars
