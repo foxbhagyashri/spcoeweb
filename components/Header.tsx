@@ -76,14 +76,14 @@ export default function Header() {
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="min-w-0 max-w-[190px] sm:max-w-[260px] xl:max-w-[200px] 2xl:max-w-[270px]">
+            <div className="min-w-0 max-w-[210px] sm:max-w-[300px] xl:max-w-[225px] 2xl:max-w-[330px]">
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#178BAA] truncate">
                 {COLLEGE_INFO.shortName} • Since 2009
               </p>
-              <p className="font-serif text-xs sm:text-sm xl:text-[15px] font-bold text-[#083D6F] leading-tight truncate">
+              <p className="font-serif text-xs sm:text-[13.5px] font-bold text-[#083D6F] leading-snug">
                 {COLLEGE_INFO.name}
               </p>
-              <p className="hidden sm:block text-[10.5px] text-slate-500 truncate">
+              <p className="hidden sm:block text-[10px] text-slate-500 truncate">
                 {COLLEGE_INFO.locationTag} • {COLLEGE_INFO.naacGrade}
               </p>
             </div>

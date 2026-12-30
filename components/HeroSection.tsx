@@ -26,11 +26,11 @@ const HERO_SLIDES: HeroSlide[] = [
     tabSummary: "MahaDBT, EBC, OBC, SC/ST, VJNT & Minority Fee Schemes",
     image: "/images/hero-campus.jpg",
     alt: "Sharadchandra Pawar College of Engineering campus at Otur, Pune",
-    eyebrow: `Scholarships & Admissions 2026–27 • DTE Code ${COLLEGE_INFO.dteCode}`,
-    headline: "Your Future Starts Here — Scholarships & Financial Aid",
+    eyebrow: `Scholarships & Admissions 2027–28 • DTE Code ${COLLEGE_INFO.dteCode}`,
+    headline: "Your Future Starts Here — Scholarships, Private Scholarships & Financial Aid",
     subtext:
       "Full Maharashtra State Government scholarship facilitation (EBC / Rajarshi Shahu Maharaj, OBC, SC/ST, VJNT, Minority) and FRA-approved fee transparency.",
-    primaryCta: { label: "Explore Scholarships & Fees", href: "/info/fee-structure" },
+    primaryCta: { label: "Explore Scholarships", href: "/info/scholarships" },
     secondaryCta: { label: "Admission Enquiry", href: "/#enquiry" },
   },
   {
@@ -49,13 +49,13 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: "programs",
     tabLabel: "Academic Programs",
-    tabSummary: "B.E./B.Tech (Comp, AI & ML, E&TC, Mech), M.E. & MCA",
+    tabSummary: "B.E. (Comp, AI & ML, E&TC, Mech), M.E. & MCA",
     image: "/images/hero-labs.jpg",
     alt: "SPCOE students working in AI, Computer, and Electronics Engineering labs",
     eyebrow: "Academic Programs • SPPU Affiliated & AICTE Approved",
     headline: "Discover Your Engineering Path (UG & PG)",
     subtext:
-      "7 degree programs: B.E./B.Tech in Computer, AI & ML, E&TC, and Mechanical Engineering; M.E. in Computer & VLSI; and Postgraduate MCA.",
+      "7 degree programs: B.E. in Computer, AI & ML, E&TC, and Mechanical Engineering; M.E. in Computer & VLSI; and Postgraduate MCA.",
     primaryCta: { label: "Explore Programs", href: "/#programs" },
     secondaryCta: { label: "Academic Calendar", href: "/info/academic-calendar" },
   },
@@ -124,9 +124,8 @@ export default function HeroSection() {
         {HERO_SLIDES.map((slide, idx) => (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              idx === activeIndex ? "opacity-100 z-0" : "opacity-0 z-0"
-            }`}
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${idx === activeIndex ? "opacity-100 z-0" : "opacity-0 z-0"
+              }`}
             aria-hidden={idx !== activeIndex}
           >
             <Image
@@ -218,28 +217,25 @@ export default function HeroSection() {
                         key={pillar.id}
                         type="button"
                         onClick={() => setActiveIndex(idx)}
-                        className={`w-full text-left px-3.5 py-2.5 rounded-lg border transition-all flex items-start justify-between gap-3 ${
-                          isActive
-                            ? "bg-[#F7D117] text-[#083D6F] border-[#F7D117] shadow-sm"
-                            : "bg-white/5 hover:bg-white/15 text-white border-white/10"
-                        }`}
+                        className={`w-full text-left px-3.5 py-2.5 rounded-lg border transition-all flex items-start justify-between gap-3 ${isActive
+                          ? "bg-[#F7D117] text-[#083D6F] border-[#F7D117] shadow-sm"
+                          : "bg-white/5 hover:bg-white/15 text-white border-white/10"
+                          }`}
                       >
                         <div className="min-w-0">
                           <p className="font-bold text-sm leading-snug">
                             {pillar.tabLabel}
                           </p>
                           <p
-                            className={`text-xs mt-0.5 truncate ${
-                              isActive ? "text-[#05294c]" : "text-slate-300"
-                            }`}
+                            className={`text-xs mt-0.5 truncate ${isActive ? "text-[#05294c]" : "text-slate-300"
+                              }`}
                           >
                             {pillar.tabSummary}
                           </p>
                         </div>
                         <ArrowRightIcon
-                          className={`w-4 h-4 shrink-0 mt-1 ${
-                            isActive ? "text-[#083D6F]" : "text-[#F7D117]"
-                          }`}
+                          className={`w-4 h-4 shrink-0 mt-1 ${isActive ? "text-[#083D6F]" : "text-[#F7D117]"
+                            }`}
                         />
                       </button>
                     );
@@ -301,11 +297,10 @@ export default function HeroSection() {
               type="button"
               onClick={() => setActiveIndex(idx)}
               aria-label={`Go to slide ${idx + 1}: ${slide.tabLabel}`}
-              className={`h-1.5 rounded-full transition-all ${
-                idx === activeIndex
-                  ? "w-9 bg-[#F7D117]"
-                  : "w-6 bg-white/40 hover:bg-white/75"
-              }`}
+              className={`h-1.5 rounded-full transition-all ${idx === activeIndex
+                ? "w-9 bg-[#F7D117]"
+                : "w-6 bg-white/40 hover:bg-white/75"
+                }`}
             />
           ))}
         </div>

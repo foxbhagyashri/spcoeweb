@@ -33,7 +33,7 @@ export default function AdmissionEnquiryAndFooter() {
             </h2>
             <p className="text-sm sm:text-base font-medium text-[#05294c] mt-0.5">
               Use DTE CAP Code <strong>{COLLEGE_INFO.dteCode}</strong> or
-              request counseling for 2026–27 admissions.
+              request counseling for 2027–28 admissions.
             </p>
           </div>
           <a
@@ -56,10 +56,10 @@ export default function AdmissionEnquiryAndFooter() {
                   Admissions &amp; Reach Us
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#083D6F] mt-1">
-                  Admission Enquiry 2026–27
+                  Admission Enquiry 2027–28
                 </h2>
                 <p className="text-slate-600 text-sm sm:text-base mt-2">
-                  Have questions about B.E./B.Tech, M.E., or MCA admissions, CAP
+                  Have questions about B.E., M.E., or MCA admissions, CAP
                   rounds (DTE Code: {COLLEGE_INFO.dteCode}), or hostel
                   facilities? Reach out to our Admission Cell.
                 </p>
@@ -258,136 +258,141 @@ export default function AdmissionEnquiryAndFooter() {
         </div>
       </section>
 
-      {/* 9. Institutional Footer (#083D6F Deep Academic Blue) */}
-      <footer className="bg-[#05294c] text-slate-200 pt-14 pb-8 border-t-4 border-[#F7D117]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/15">
-            {/* Brand with Official Logo */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-3 text-white">
-                <div className="w-12 h-12 rounded-full bg-white p-0.5 shrink-0 flex items-center justify-center shadow-sm">
-                  <Image
-                    src="/images/spcoe-logo.png"
-                    alt="SPCOE Logo"
-                    width={48}
-                    height={48}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#F7D117] font-bold">
-                    SGMSPM&apos;s • Since 2009
-                  </p>
-                  <p className="font-serif font-bold text-base leading-tight">
-                    {COLLEGE_INFO.shortName}, Otur (Pune)
-                  </p>
-                </div>
+      <InstitutionalFooter />
+    </>
+  );
+}
+
+export function InstitutionalFooter() {
+  return (
+    <footer className="bg-[#05294c] text-slate-200 pt-14 pb-8 border-t-4 border-[#F7D117]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/15">
+          {/* Brand with Official Logo */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 text-white">
+              <div className="w-12 h-12 rounded-full bg-white p-0.5 shrink-0 flex items-center justify-center shadow-sm">
+                <Image
+                  src="/images/spcoe-logo.png"
+                  alt="SPCOE Logo"
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-contain"
+                />
               </div>
-              <p className="text-xs leading-relaxed text-slate-300">
-                {COLLEGE_INFO.trustName} {COLLEGE_INFO.name}. Approved by
-                AICTE, DTE Maharashtra &amp; Affiliated to Savitribai Phule Pune
-                University (SPPU).
-              </p>
-              <p className="text-xs font-semibold text-[#F7D117]">
-                DTE Code: {COLLEGE_INFO.dteCode} • {COLLEGE_INFO.naacGrade}
-              </p>
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-[#F7D117] font-bold">
+                  SGMSPM&apos;s • Since 2009
+                </p>
+                <p className="font-serif font-bold text-base leading-tight">
+                  {COLLEGE_INFO.shortName}, Otur (Pune)
+                </p>
+              </div>
             </div>
-
-            {/* Quick Links */}
-            <div>
-              <h4 className="font-serif text-sm font-bold text-white mb-3">
-                Quick Links
-              </h4>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <Link href="/info/about-institute" className="hover:text-[#F7D117]">
-                    About Institute &amp; Trust
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/#programs" className="hover:text-[#F7D117]">
-                    B.E., M.E. &amp; MCA Programs
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/info/admissions" className="hover:text-[#F7D117]">
-                    Admissions &amp; Fee Structure
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/info/academic-calendar" className="hover:text-[#F7D117]">
-                    Academic Calendar &amp; Library
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/info/ai-integration-guidelines" className="hover:text-[#F7D117]">
-                    AI Integration Guidelines
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Statutory & Student Support */}
-            <div>
-              <h4 className="font-serif text-sm font-bold text-white mb-3">
-                Governance &amp; Cells
-              </h4>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <Link href="/info/iqac" className="hover:text-[#F7D117]">
-                    IQAC &amp; NBA
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/info/anti-ragging" className="hover:text-[#F7D117]">
-                    Anti-Ragging Committee
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/info/grievance-redressal" className="hover:text-[#F7D117]">
-                    Grievance Redressal Cell
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/info/internal-complaint-committee" className="hover:text-[#F7D117]">
-                    Internal Complaint Committee
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/info/mandatory-disclosure" className="hover:text-[#F7D117]">
-                    Mandatory Disclosure
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <h4 className="font-serif text-sm font-bold text-white mb-3">
-                Contact Information
-              </h4>
-              <ul className="space-y-2 text-xs text-slate-300">
-                <li>{COLLEGE_INFO.campusAddress}</li>
-                <li>
-                  <strong className="text-white">Phone:</strong>{" "}
-                  {COLLEGE_INFO.phone}
-                </li>
-                <li>
-                  <strong className="text-white">Email:</strong>{" "}
-                  {COLLEGE_INFO.email}
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
-            <p>© 2026 {COLLEGE_INFO.name}, Otur. All Rights Reserved.</p>
-            <p>
-              DTE Code: {COLLEGE_INFO.dteCode} | Affiliated to SPPU, Pune
+            <p className="text-xs leading-relaxed text-slate-300">
+              {COLLEGE_INFO.trustName} {COLLEGE_INFO.name}. Approved by
+              AICTE, DTE Maharashtra &amp; Affiliated to Savitribai Phule Pune
+              University (SPPU).
+            </p>
+            <p className="text-xs font-semibold text-[#F7D117]">
+              DTE Code: {COLLEGE_INFO.dteCode} • {COLLEGE_INFO.naacGrade}
             </p>
           </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="font-serif text-sm font-bold text-white mb-3">
+              Quick Links
+            </h4>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <Link href="/info/about-institute" className="hover:text-[#F7D117]">
+                  About Institute &amp; Trust
+                </Link>
+              </li>
+              <li>
+                <Link href="/#programs" className="hover:text-[#F7D117]">
+                  B.E., M.E. &amp; MCA Programs
+                </Link>
+              </li>
+              <li>
+                <Link href="/info/admissions" className="hover:text-[#F7D117]">
+                  Admissions &amp; Fee Structure
+                </Link>
+              </li>
+              <li>
+                <Link href="/info/academic-calendar" className="hover:text-[#F7D117]">
+                  Academic Calendar &amp; Library
+                </Link>
+              </li>
+              <li>
+                <Link href="/info/ai-integration-guidelines" className="hover:text-[#F7D117]">
+                  AI Integration Guidelines
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Statutory & Student Support */}
+          <div>
+            <h4 className="font-serif text-sm font-bold text-white mb-3">
+              Governance &amp; Cells
+            </h4>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <Link href="/info/iqac" className="hover:text-[#F7D117]">
+                  IQAC
+                </Link>
+              </li>
+              <li>
+                <Link href="/info/anti-ragging" className="hover:text-[#F7D117]">
+                  Anti-Ragging Committee
+                </Link>
+              </li>
+              <li>
+                <Link href="/info/grievance-redressal" className="hover:text-[#F7D117]">
+                  Grievance Redressal Cell
+                </Link>
+              </li>
+              <li>
+                <Link href="/info/internal-complaint-committee" className="hover:text-[#F7D117]">
+                  Internal Complaint Committee
+                </Link>
+              </li>
+              <li>
+                <Link href="/info/mandatory-disclosure" className="hover:text-[#F7D117]">
+                  Mandatory Disclosure
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="font-serif text-sm font-bold text-white mb-3">
+              Contact Information
+            </h4>
+            <ul className="space-y-2 text-xs text-slate-300">
+              <li>{COLLEGE_INFO.campusAddress}</li>
+              <li>
+                <strong className="text-white">Phone:</strong>{" "}
+                {COLLEGE_INFO.phone}
+              </li>
+              <li>
+                <strong className="text-white">Email:</strong>{" "}
+                {COLLEGE_INFO.email}
+              </li>
+            </ul>
+          </div>
         </div>
-      </footer>
-    </>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
+          <p>© 2026 {COLLEGE_INFO.name}, Otur. All Rights Reserved.</p>
+          <p>
+            DTE Code: {COLLEGE_INFO.dteCode} | Affiliated to SPPU, Pune
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }

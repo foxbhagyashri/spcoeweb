@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import FloatingWhatsAppCall from "@/components/FloatingWhatsAppCall";
 
 export const metadata: Metadata = {
   title:
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
         {children}
+        <FloatingWhatsAppCall />
       </body>
     </html>
   );

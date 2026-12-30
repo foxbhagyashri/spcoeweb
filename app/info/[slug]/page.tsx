@@ -15,7 +15,9 @@ export function generateStaticParams() {
       page.slug !== "founder" &&
       page.slug !== "president-desk" &&
       page.slug !== "secretary-desk" &&
-      page.slug !== "governing-body"
+      page.slug !== "governing-body" &&
+      page.slug !== "post-graduate-programs" &&
+      page.slug !== "careers"
   ).map((page) => ({
     slug: page.slug,
   }));

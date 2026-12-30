@@ -5,6 +5,7 @@ import {
   CAMPUS_MOSAIC,
   TESTIMONIALS,
 } from "@/lib/spcoe-data";
+import { AccreditationLogo } from "./AccreditationLogos";
 
 export default function HomeHighlights() {
   return (
@@ -28,14 +29,17 @@ export default function HomeHighlights() {
             {ACCREDITATIONS.map((acc) => (
               <div
                 key={acc.title}
-                className="bg-white rounded-lg border border-dashed border-slate-400 p-5 text-center flex flex-col items-center justify-center min-h-[108px] shadow-xs"
+                className="bg-white rounded-xl border border-slate-200 hover:border-[#083D6F] p-5 text-center flex flex-col items-center justify-center gap-2.5 min-h-[148px] shadow-xs hover:shadow-md transition-all"
               >
-                <span className="font-serif text-lg font-bold text-[#083D6F]">
-                  {acc.title}
-                </span>
-                <span className="text-xs text-slate-600 mt-1">
-                  {acc.subtitle}
-                </span>
+                <AccreditationLogo title={acc.title} />
+                <div>
+                  <span className="block font-serif text-base font-bold text-[#083D6F]">
+                    {acc.title}
+                  </span>
+                  <span className="block text-xs text-slate-600 mt-0.5">
+                    {acc.subtitle}
+                  </span>
+                </div>
               </div>
             ))}
           </div>

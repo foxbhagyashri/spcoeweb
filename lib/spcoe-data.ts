@@ -6,6 +6,7 @@ export interface ProgramItem {
   shortName: string;
   intake: string;
   duration: string;
+  semesters: string;
   description: string;
   highlights: string[];
 }
@@ -137,6 +138,7 @@ export const NAV_MENUS: NavMenuItem[] = [
     label: "Academics",
     href: "/#programs",
     items: [
+      { label: "Academic Departments", href: "/info/academic-departments" },
       { label: "Academic Calendar", href: "/info/academic-calendar" },
       { label: "Academic Practices", href: "/info/academic-practices" },
       { label: "Examination Section", href: "/info/examination-section" },
@@ -148,9 +150,9 @@ export const NAV_MENUS: NavMenuItem[] = [
     label: "Programs",
     href: "/#programs",
     items: [
-      { label: "B.Tech / B.E. Programs", href: "/#programs" },
-      { label: "B.Des Programs", href: "/info/bdes-programs" },
-      { label: "Post Graduate Programs", href: "/info/post-graduate-programs" },
+      { label: "Undergraduate Programs", href: "/info/undergraduate-programs" },
+      // { label: "B.Des Programs", href: "/info/bdes-programs" },
+      { label: "Postgraduate Programs", href: "/info/post-graduate-programs" },
     ],
   },
   {
@@ -158,6 +160,7 @@ export const NAV_MENUS: NavMenuItem[] = [
     href: "/#enquiry",
     items: [
       { label: "Admissions", href: "/info/admissions" },
+      { label: "Scholarships", href: "/info/scholarships" },
       { label: "Fee Structure", href: "/info/fee-structure" },
       { label: "Institute Level / ACAP", href: "/info/institute-level-acap" },
       { label: "NRI Students", href: "/info/nri-students" },
@@ -197,11 +200,11 @@ export const NAV_MENUS: NavMenuItem[] = [
 ];
 
 export const TICKER_UPDATES = [
-  "Admissions Open for Academic Year 2026–27 (B.E., M.E. & MCA) • DTE CAP Code: 06322",
+  "Admissions Open for Academic Year 2027–28 (B.E., M.E. & MCA) • DTE CAP Code: 06322",
   "Accredited with NAAC 'A' Grade • Affiliated to Savitribai Phule Pune University (SPPU)",
-  "B.E. / B.Tech in Computer Engineering, AI & ML, E&TC, and Mechanical Engineering",
+  "B.E. in Computer Engineering, AI & ML, E&TC, and Mechanical Engineering, MCA",
   "Training & Placement Cell: Aptitude, Soft Skills & Technical Grooming Drives Active",
-  "Separate On-Campus Boys & Girls Hostels (200+ Capacity) with High-Speed Wi-Fi",
+  "Separate Boys & Girls Hostels (200+ Capacity) with High-Speed Wi-Fi",
 ];
 
 export const KEY_METRICS = [
@@ -225,11 +228,12 @@ export const PROGRAMS: ProgramItem[] = [
   {
     id: "comp-eng",
     level: "UG",
-    degree: "B.E. / B.Tech",
+    degree: "B.E.",
     name: "Computer Engineering",
     shortName: "Computer",
     intake: "60 Seats",
     duration: "4 Years",
+    semesters: "8 Semesters",
     description:
       "Master programming, algorithms, full-stack software development, cloud computing, database systems, and cybersecurity aligned with SPPU curriculum.",
     highlights: [
@@ -241,11 +245,12 @@ export const PROGRAMS: ProgramItem[] = [
   {
     id: "aiml",
     level: "UG",
-    degree: "B.E. / B.Tech",
+    degree: "B.E.",
     name: "Artificial Intelligence & Machine Learning",
     shortName: "AI & ML",
     intake: "60 Seats",
     duration: "4 Years",
+    semesters: "8 Semesters",
     description:
       "Equips students with deep learning, neural networks, data science, natural language processing, and intelligent automation skills.",
     highlights: [
@@ -257,11 +262,12 @@ export const PROGRAMS: ProgramItem[] = [
   {
     id: "entc",
     level: "UG",
-    degree: "B.E. / B.Tech",
+    degree: "B.E.",
     name: "Electronics & Telecommunication Engineering",
     shortName: "E&TC",
     intake: "60 Seats",
     duration: "4 Years",
+    semesters: "8 Semesters",
     description:
       "Covers VLSI design, embedded systems, IoT, wireless communication, and signal processing for core electronics & IT careers.",
     highlights: [
@@ -273,11 +279,12 @@ export const PROGRAMS: ProgramItem[] = [
   {
     id: "mech",
     level: "UG",
-    degree: "B.E. / B.Tech",
+    degree: "B.E.",
     name: "Mechanical Engineering",
     shortName: "Mechanical",
-    intake: "30 Seats",
+    intake: "60 Seats",
     duration: "4 Years",
+    semesters: "8 Semesters",
     description:
       "Builds strong foundations in CAD/CAM, thermal engineering, robotics, manufacturing processes, and industrial automation.",
     highlights: [
@@ -292,8 +299,9 @@ export const PROGRAMS: ProgramItem[] = [
     degree: "M.E.",
     name: "M.E. in Computer Engineering",
     shortName: "M.E. Computer",
-    intake: "PG Intake",
+    intake: "24 Seats",
     duration: "2 Years",
+    semesters: "4 Semesters",
     description:
       "Advanced postgraduate research and specialization in distributed computing, data mining, and next-generation software architectures.",
     highlights: [
@@ -308,8 +316,9 @@ export const PROGRAMS: ProgramItem[] = [
     degree: "M.E.",
     name: "M.E. in VLSI & Embedded Systems",
     shortName: "M.E. VLSI",
-    intake: "PG Intake",
+    intake: "24 Seats",
     duration: "2 Years",
+    semesters: "4 Semesters",
     description:
       "Specialized postgraduate program in SoC design, FPGA prototyping, low-power VLSI, and real-time embedded architectures.",
     highlights: [
@@ -324,8 +333,9 @@ export const PROGRAMS: ProgramItem[] = [
     degree: "MCA",
     name: "Master of Computer Applications",
     shortName: "MCA",
-    intake: "PG Intake",
+    intake: "60 Seats",
     duration: "2 Years",
+    semesters: "4 Semesters",
     description:
       "Industry-focused postgraduate program preparing graduates for software development, enterprise IT, and cloud architecture roles.",
     highlights: [
@@ -341,7 +351,7 @@ export const ACCREDITATIONS = [
   { title: "AICTE", subtitle: "Approved, New Delhi" },
   { title: "SPPU", subtitle: "Savitribai Phule Pune University" },
   { title: "DTE Maharashtra", subtitle: "CAP Code: 06322" },
-  { title: "IQAC & NBA", subtitle: "Quality Assurance Cell" },
+  { title: "IQAC", subtitle: "Quality Assurance Cell" },
 ];
 
 export const TESTIMONIALS = [
@@ -412,7 +422,7 @@ export const NOTICES: NoticeItem[] = [
     id: "n1",
     date: "21 Dec 2026",
     category: "Admissions",
-    title: "B.E. / M.E. / MCA Admission Enquiry & CAP Counseling 2026–27",
+    title: "B.E. / M.E. / MCA Admission Enquiry & CAP Counseling 2027–28",
     summary:
       "Prospective candidates can use DTE Code 06322 for Maharashtra State CET Cell CAP rounds or contact the Admission Cell at +91 94033 45000.",
     isNew: true,
@@ -472,7 +482,7 @@ export const FAQS = [
   {
     question: "Which programs does SPCOE offer?",
     answer:
-      "SPCOE offers B.E. / B.Tech in Computer Engineering, AI & Machine Learning, Electronics & Telecommunication (E&TC), and Mechanical Engineering; M.E. in Computer Engineering and VLSI & Embedded Systems; and Postgraduate MCA.",
+      "SPCOE offers B.E. in Computer Engineering, AI & Machine Learning, Electronics & Telecommunication (E&TC), and Mechanical Engineering; M.E. in Computer Engineering and VLSI & Embedded Systems; and Postgraduate MCA.",
   },
   {
     question: "What is the DTE CAP code for SPCOE?",
@@ -570,7 +580,7 @@ export const INFO_PAGES: InfoPageData[] = [
       "Founded in 2009, SPCOE is an AICTE-approved, NAAC 'A' Grade engineering college affiliated to Savitribai Phule Pune University (SPPU).",
     highlights: [
       "DTE CAP Code: 06322 | Institute Code: 4068",
-      "UG (B.E./B.Tech) & PG (M.E./MCA) engineering programs",
+      "UG (B.E.) & PG (M.E./MCA) engineering programs",
       "Green campus in Junnar Taluka, Pune District with 200+ hostel seats",
     ],
     details: [
@@ -627,7 +637,7 @@ export const INFO_PAGES: InfoPageData[] = [
     summary:
       "SPCOE programs in Engineering & Technology and MCA hold valid AICTE Extension of Approval (EoA) for sanctioned intake.",
     highlights: [
-      "Sanctioned UG Intake: Computer (60), AI & ML (60), E&TC (60), Mechanical (30)",
+      "Sanctioned UG Intake: Computer (60), AI & ML (60), E&TC (60), Mechanical (60)",
       "Sanctioned PG Programs: M.E. Computer, M.E. VLSI & Embedded Systems, MCA",
       "Compliant with AICTE faculty, lab, and infrastructure norms",
     ],
@@ -927,8 +937,8 @@ export const INFO_PAGES: InfoPageData[] = [
   {
     slug: "admissions",
     category: "Admissions",
-    title: "Admissions 2026–27",
-    subtitle: "B.E. / B.Tech, M.E. & MCA Admission Process",
+    title: "Admissions 2027–28",
+    subtitle: "B.E., M.E. & MCA Admission Process",
     summary:
       "Admissions are conducted through Maharashtra State CET Cell Centralized Admission Process (CAP) under DTE Code 06322, as well as Institute Level / ACAP seats.",
     highlights: [
@@ -1212,5 +1222,129 @@ export const INFO_PAGES: InfoPageData[] = [
     details: [
       "Students are trained to use AI tools responsibly as productivity and research accelerators while mastering core engineering fundamentals.",
     ],
+  },
+];
+
+export interface RecognitionItem {
+  id: string;
+  category: "college" | "department" | "student" | "placement";
+  badge: string;
+  title: string;
+  subtitle: string;
+  detail: string;
+}
+
+export const RECOGNITIONS: RecognitionItem[] = [
+  // College Awards
+  {
+    id: "ca1",
+    category: "college",
+    badge: "National Award 2024",
+    title: "Engineering Institute of the Year Award 2024",
+    subtitle: "Institutional Excellence",
+    detail:
+      "Recognized for unwavering commitment to academic excellence, innovation, industry-oriented learning, and holistic student development.",
+  },
+  {
+    id: "ca2",
+    category: "college",
+    badge: "NAAC Grade 'A'",
+    title: "NAAC 'A' Grade Accredited Institution",
+    subtitle: "Quality Assurance",
+    detail:
+      "Accredited by the National Assessment and Accreditation Council (NAAC) for high standards in curriculum, research, and infrastructure.",
+  },
+  {
+    id: "ca3",
+    category: "college",
+    badge: "ISO 9001:2015",
+    title: "ISO 9001:2015 Certified Quality Management",
+    subtitle: "Process & Governance",
+    detail:
+      "Certified for standardized academic administration, laboratory management, and continuous institutional improvement.",
+  },
+  // Department Awards
+  {
+    id: "da1",
+    category: "department",
+    badge: "Computer & AI/ML",
+    title: "Excellence in Computing & AI Project Mentorship",
+    subtitle: "Department of Computer Engineering & AI/ML",
+    detail:
+      "Recognized for student hackathon finalists, IEEE/Springer publications, and industry-aligned full-stack & machine learning workshops.",
+  },
+  {
+    id: "da2",
+    category: "department",
+    badge: "E&TC & VLSI",
+    title: "Best Embedded Systems & IoT Innovation Lab",
+    subtitle: "Department of Electronics & Telecommunication",
+    detail:
+      "Honored for hands-on VLSI simulation, microcontroller prototyping, and Industry-Institute Interaction Cell (IIIC) sponsored projects.",
+  },
+  {
+    id: "da3",
+    category: "department",
+    badge: "Mechanical",
+    title: "CAD/CAM & Core Manufacturing Workshop Excellence",
+    subtitle: "Department of Mechanical Engineering",
+    detail:
+      "Appreciated for student design & fabrication projects, industrial plant training, and technical symposium accolades.",
+  },
+  // Student Achievements
+  {
+    id: "sa1",
+    category: "student",
+    badge: "Hackathon & Tech",
+    title: "Smart India Hackathon & National Tech Expo Finalists",
+    subtitle: "B.E. Computer & AI/ML Teams",
+    detail:
+      "SPCOE student teams developed real-world software, IoT, and AI prototypes winning accolades at state and national technical symposiums.",
+  },
+  {
+    id: "sa2",
+    category: "student",
+    badge: "SPPU Merit",
+    title: "University Rank Holders & Academic Toppers",
+    subtitle: "B.E., M.E. & MCA Programs",
+    detail:
+      "Consistent distinction holders and Savitribai Phule Pune University (SPPU) merit scholars across undergraduate and postgraduate cohorts.",
+  },
+  {
+    id: "sa3",
+    category: "student",
+    badge: "Sports & NSS",
+    title: "SPPU Zonal Sports & State NSS Camp Honours",
+    subtitle: "Holistic Student Development",
+    detail:
+      "Students representing SPCOE in SPPU zonal cricket, kabaddi, and athletics, alongside state-recognized NSS community outreach.",
+  },
+  // Student Placements
+  {
+    id: "sp1",
+    category: "placement",
+    badge: "Capgemini • Wipro",
+    title: "Software Engineer & Analyst Selections",
+    subtitle: "B.E. Computer, AI & ML & MCA",
+    detail:
+      "Graduates placed in leading IT services firms through structured aptitude, coding, and mock interview grooming by the T&P Cell.",
+  },
+  {
+    id: "sp2",
+    category: "placement",
+    badge: "TCS • Infosys • HP",
+    title: "National & MNC Campus Recruitment Drives",
+    subtitle: "E&TC, Computer & MCA",
+    detail:
+      "Consistent student selections across multinational technology corporations in software development, QA, and cloud support roles.",
+  },
+  {
+    id: "sp3",
+    category: "placement",
+    badge: "KPIT • Core Engg",
+    title: "Core Engineering & Embedded Systems Placements",
+    subtitle: "E&TC & Mechanical Engineering",
+    detail:
+      "Opportunities in automotive software, embedded VLSI, CAD design, and industrial automation via IIIC & T&P partnerships.",
   },
 ];

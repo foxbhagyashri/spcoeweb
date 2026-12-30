@@ -71,7 +71,7 @@ export default function ProgramsSection() {
                     {prog.degree}
                   </span>
                   <span className="text-xs font-bold text-[#083D6F] bg-[#F7D117]/30 px-2.5 py-0.5 rounded-full">
-                    {prog.duration}
+                    {prog.duration} • {prog.semesters}
                   </span>
                 </div>
 
@@ -96,9 +96,14 @@ export default function ProgramsSection() {
               </div>
 
               <div className="pt-4 mt-5 border-t border-slate-200 flex items-center justify-between">
-                <span className="text-sm font-bold text-[#083D6F]">
-                  Intake: {prog.intake}
-                </span>
+                <div className="text-xs sm:text-sm">
+                  <span className="font-bold text-[#083D6F]">
+                    Intake: {prog.intake}
+                  </span>
+                  <span className="block text-[11px] text-slate-500 font-medium">
+                    Duration: {prog.duration} ({prog.semesters})
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => setSelected(prog)}
@@ -124,8 +129,8 @@ export default function ProgramsSection() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#178BAA]">
-                  {selected.degree} • {selected.duration} • Intake:{" "}
-                  {selected.intake}
+                  {selected.degree} • {selected.duration} ({selected.semesters}) •
+                  Intake: {selected.intake}
                 </span>
                 <h3 className="font-serif text-2xl font-bold text-[#083D6F] mt-1">
                   {selected.name}
