@@ -105,6 +105,25 @@ export default function ScholarshipsPage() {
                 dreams — full MahaDBT Government scholarship facilitation and
                 SGMSPM merit support.
               </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href="/docs/SCHOLARSHIP-DETAILS.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] font-bold text-sm shadow-sm transition-colors"
+                >
+                  <span>View Scholarship Details (PDF)</span>
+                  <ArrowRightIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="/docs/SCHOLARSHIP-DETAILS.pdf"
+                  download="SPCOE-SCHOLARSHIP-DETAILS.pdf"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border-2 border-white text-white hover:bg-white/10 font-semibold text-sm transition-colors"
+                >
+                  Download PDF
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -207,6 +226,47 @@ export default function ScholarshipsPage() {
                 </Link>
               </div>
             </aside>
+          </div>
+        </section>
+
+        {/* Official Scholarship Details PDF Viewer */}
+        <section className="py-12 bg-white border-t border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#178BAA]">
+                  Official Document
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#083D6F] mt-0.5">
+                  SPCOE Scholarship Details (PDF)
+                </h2>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="/docs/SCHOLARSHIP-DETAILS.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-md bg-[#083D6F] hover:bg-[#05294c] text-white text-xs sm:text-sm font-bold transition-colors"
+                >
+                  Open in New Tab
+                </a>
+                <a
+                  href="/docs/SCHOLARSHIP-DETAILS.pdf"
+                  download="SPCOE-SCHOLARSHIP-DETAILS.pdf"
+                  className="px-4 py-2 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] text-xs sm:text-sm font-bold transition-colors"
+                >
+                  Download PDF
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 overflow-hidden shadow-sm bg-slate-100">
+              <iframe
+                src="/docs/SCHOLARSHIP-DETAILS.pdf"
+                title="SPCOE Scholarship Details PDF"
+                className="w-full h-[640px]"
+              />
+            </div>
           </div>
         </section>
 

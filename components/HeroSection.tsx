@@ -57,7 +57,10 @@ const HERO_SLIDES: HeroSlide[] = [
     subtext:
       "7 degree programs: B.E. in Computer, AI & ML, E&TC, and Mechanical Engineering; M.E. in Computer & VLSI; and Postgraduate MCA.",
     primaryCta: { label: "Explore Programs", href: "/#programs" },
-    secondaryCta: { label: "Academic Calendar", href: "/info/academic-calendar" },
+    secondaryCta: {
+      label: "Academic Calendar",
+      href: "http://collegecirculars.unipune.ac.in/sites/documents/Academic%20Calender/Forms/AllItems.aspx",
+    },
   },
   {
     id: "facilities",
@@ -188,12 +191,23 @@ export default function HeroSection() {
                   <span>{currentSlide.primaryCta.label}</span>
                   <ArrowRightIcon className="w-4 h-4" />
                 </Link>
-                <Link
-                  href={currentSlide.secondaryCta.href}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-transparent hover:bg-white/10 border-2 border-white text-white font-semibold text-sm sm:text-base transition-all"
-                >
-                  <span>{currentSlide.secondaryCta.label}</span>
-                </Link>
+                {currentSlide.secondaryCta.href.startsWith("http") ? (
+                  <a
+                    href={currentSlide.secondaryCta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-transparent hover:bg-white/10 border-2 border-white text-white font-semibold text-sm sm:text-base transition-all"
+                  >
+                    <span>{currentSlide.secondaryCta.label}</span>
+                  </a>
+                ) : (
+                  <Link
+                    href={currentSlide.secondaryCta.href}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-transparent hover:bg-white/10 border-2 border-white text-white font-semibold text-sm sm:text-base transition-all"
+                  >
+                    <span>{currentSlide.secondaryCta.label}</span>
+                  </Link>
+                )}
               </div>
             </div>
 

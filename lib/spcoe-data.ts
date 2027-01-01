@@ -139,7 +139,10 @@ export const NAV_MENUS: NavMenuItem[] = [
     href: "/#programs",
     items: [
       { label: "Academic Departments", href: "/info/academic-departments" },
-      { label: "Academic Calendar", href: "/info/academic-calendar" },
+      {
+        label: "Academic Calendar",
+        href: "http://collegecirculars.unipune.ac.in/sites/documents/Academic%20Calender/Forms/AllItems.aspx",
+      },
       // { label: "Academic Practices", href: "/info/academic-practices" },
       { label: "Examination Section", href: "/info/examination-section" },
       { label: "Library", href: "/info/library" },
@@ -171,7 +174,7 @@ export const NAV_MENUS: NavMenuItem[] = [
     href: "/#campus",
     items: [
       { label: "Student Clubs", href: "/info/student-clubs" },
-      { label: "Events @ SPCOE", href: "/#news" },
+      { label: "Events @ SPCOE", href: "/info/events-at-spcoe" },
       { label: "Sports", href: "/info/sports" },
       // { label: "NSS", href: "/info/nss" },
       {
@@ -181,6 +184,23 @@ export const NAV_MENUS: NavMenuItem[] = [
       { label: "AICTE", href: "/info/aicte-feedback" },
       // { label: "Important Links", href: "/info/important-links" },
     ],
+  },
+  {
+    label: "Training & Placement",
+    href: "/#placements",
+    items: [
+      { label: "Training & Placement Cell", href: "/#placements" },
+      { label: "Student Placements", href: "/#student-placements" },
+      {
+        label: "Institution Industry Cell (IIIC)",
+        href: "/info/institution-industry-cell",
+      },
+    ],
+  },
+  {
+    label: "ERP Login",
+    href: "https://portal.vmedulife.com/public/auth/#/login/spcoe-otur",
+
   },
   {
     label: "More",
@@ -1065,7 +1085,7 @@ export const INFO_PAGES: InfoPageData[] = [
   {
     slug: "aicte-feedback",
     category: "Campus Life",
-    title: "AICTE Feedback",
+    title: "AICTE",
     subtitle: "Stakeholder Feedback Portal",
     summary:
       "Students and faculty are encouraged to submit constructive academic and infrastructure feedback through the official AICTE feedback mechanism.",
@@ -1221,6 +1241,22 @@ export const INFO_PAGES: InfoPageData[] = [
     ],
     details: [
       "Students are trained to use AI tools responsibly as productivity and research accelerators while mastering core engineering fundamentals.",
+    ],
+  },
+  {
+    slug: "erp-login",
+    category: "Student & Faculty Portal",
+    title: "SPCOE ERP Login",
+    subtitle: "Campus Enterprise Resource Planning (Student, Faculty & Parent Portal)",
+    summary:
+      "Access academic attendance, internal assessment marks, timetable, library records, fee receipts, and examination updates through the SPCOE Campus ERP system.",
+    highlights: [
+      "Student Portal: Attendance, timetables, assignments, fee receipts & exam forms",
+      "Faculty Portal: Course outcomes, internal marks, mentor-mentee logs & leave management",
+      "Parent Portal: Real-time academic progress and attendance alerts",
+    ],
+    details: [
+      "For ERP login credentials, password resets, or portal assistance, please contact your Department Coordinator or the Administrative Office at +91 94033 45000 / principalspcoe09@gmail.com.",
     ],
   },
 ];

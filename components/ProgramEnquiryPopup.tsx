@@ -1,7 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { COLLEGE_INFO } from "@/lib/spcoe-data";
+import { COLLEGE_INFO, PROGRAMS } from "@/lib/spcoe-data";
+import {
+  normalizeIndianPhone,
+  submitWebsiteEnquiry,
+  validateIndianPhone,
+} from "@/lib/enquiry";
 import { CheckBadgeIcon, CloseIcon } from "./Icons";
 
 interface ProgramEnquiryPopupProps {
@@ -11,13 +16,23 @@ interface ProgramEnquiryPopupProps {
 export default function ProgramEnquiryPopup({
   programTitle,
 }: ProgramEnquiryPopupProps) {
+  const matchedProgram =
+    PROGRAMS.find(
+      (p) =>
+        programTitle.toLowerCase().includes(p.name.toLowerCase()) ||
+        p.name.toLowerCase().includes(programTitle.toLowerCase())
+    )?.name ?? PROGRAMS[0].name;
+
   const [isOpen, setIsOpen] = useState(false);
   const [isInteracting, setIsInteracting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
     email: "",
+    program: matchedProgram,
   });
 
   // Open popup 5 seconds after page load
@@ -39,9 +54,35 @@ export default function ProgramEnquiryPopup({
 
   if (!isOpen) return null;
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!formData.fullName.trim() || !formData.phone.trim()) return;
+    setErrorMsg(null);
+
+    if (!formData.fullName.trim()) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+
+    const phoneError = validateIndianPhone(formData.phone);
+    if (phoneError) {
+      setErrorMsg(phoneError);
+      return;
+    }
+
+    setIsSubmitting(true);
+    const result = await submitWebsiteEnquiry({
+      fullName: formData.fullName,
+      phoneNumber: formData.phone,
+      email: formData.email,
+      program: formData.program,
+    });
+    setIsSubmitting(false);
+
+    if (!result.success) {
+      setErrorMsg(result.message);
+      return;
+    }
+
     setSubmitted(true);
   }
 
@@ -76,7 +117,7 @@ export default function ProgramEnquiryPopup({
             <p className="text-sm text-slate-600">
               Thank you, <strong>{formData.fullName}</strong>. Our Admission Cell
               will call you at <strong>{formData.phone}</strong> regarding{" "}
-              <strong>{programTitle}</strong>.
+              <strong>{formData.program}</strong>.
             </p>
             <button
               type="button"
@@ -96,6 +137,12 @@ export default function ProgramEnquiryPopup({
                 Quick Enquiry: {programTitle}
               </h3>
             </div>
+
+            {errorMsg && (
+              <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+                {errorMsg}
+              </p>
+            )}
 
             <div>
               <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
@@ -120,13 +167,20 @@ export default function ProgramEnquiryPopup({
               </label>
               <input
                 type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                pattern="[6-9][0-9]{9}"
                 required
                 value={formData.phone}
                 onChange={(e) => {
                   setIsInteracting(true);
-                  setFormData({ ...formData, phone: e.target.value });
+                  setErrorMsg(null);
+                  setFormData({
+                    ...formData,
+                    phone: normalizeIndianPhone(e.target.value),
+                  });
                 }}
-                placeholder="e.g. 98XXXXXXXX"
+                placeholder="10-digit mobile number"
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#083D6F]"
               />
             </div>
@@ -147,11 +201,32 @@ export default function ProgramEnquiryPopup({
               />
             </div>
 
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+                Program of Interest
+              </label>
+              <select
+                value={formData.program}
+                onChange={(e) => {
+                  setIsInteracting(true);
+                  setFormData({ ...formData, program: e.target.value });
+                }}
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#083D6F]"
+              >
+                {PROGRAMS.map((p) => (
+                  <option key={p.id} value={p.name}>
+                    {p.degree} — {p.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <button
               type="submit"
-              className="w-full py-2.5 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] font-bold text-sm shadow-xs transition-colors"
+              disabled={isSubmitting}
+              className="w-full py-2.5 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] disabled:opacity-60 text-[#083D6F] font-bold text-sm shadow-xs transition-colors"
             >
-              Request Counseling Call
+              {isSubmitting ? "Submitting..." : "Request Counseling Call"}
             </button>
 
             {!isInteracting && (

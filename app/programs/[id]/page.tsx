@@ -341,6 +341,163 @@ export default async function ProgramDetailPage({
                 </article>
               ))}
             </div>
+
+            {program.id === "comp-eng" && (
+              <div className="grid md:grid-cols-3 gap-6 pt-2">
+                {[
+                  {
+                    src: "/images/labs/comp-lab-01.jpg",
+                    title: "Computer Engineering Workstation Lab",
+                  },
+                  {
+                    src: "/images/labs/comp-lab-02.jpg",
+                    title: "ME Lab-II & Research Computing Facility",
+                  },
+                  {
+                    src: "/images/labs/comp-lab-03.jpg",
+                    title: "Software & UML Practical Lab Session",
+                  },
+                ].map((photo) => (
+                  <div
+                    key={photo.src}
+                    className="rounded-xl bg-[#f6f7fa] border border-slate-200 overflow-hidden shadow-xs"
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={photo.src}
+                        alt={photo.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <p className="px-4 py-3 text-sm font-bold text-[#083D6F]">
+                      {photo.title}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {program.id === "aiml" && (
+              <div className="pt-2 max-w-2xl">
+                <div className="rounded-xl bg-[#f6f7fa] border border-slate-200 overflow-hidden shadow-xs">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img
+                      src="/images/labs/aiml-lab-01.jpg"
+                      alt="AI & ML Computing & Language Lab"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <p className="px-4 py-3 text-sm font-bold text-[#083D6F]">
+                    AI &amp; ML Computing &amp; Language Lab
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {program.id === "entc" && (
+              <div className="grid md:grid-cols-3 gap-6 pt-2">
+                {[
+                  {
+                    src: "/images/labs/entc-lab-01.jpg",
+                    title: "Oscilloscope & Signal Analysis Lab",
+                  },
+                  {
+                    src: "/images/labs/entc-lab-02.jpg",
+                    title: "Digital Electronics & Breadboard Lab",
+                  },
+                  {
+                    src: "/images/labs/entc-lab-03.jpg",
+                    title: "Power Electronics & Circuit Testing Lab",
+                  },
+                ].map((photo) => (
+                  <div
+                    key={photo.src}
+                    className="rounded-xl bg-[#f6f7fa] border border-slate-200 overflow-hidden shadow-xs"
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={photo.src}
+                        alt={photo.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <p className="px-4 py-3 text-sm font-bold text-[#083D6F]">
+                      {photo.title}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {program.id === "mech" && (
+              <div className="grid md:grid-cols-3 gap-6 pt-2">
+                {[
+                  {
+                    src: "/images/labs/mech-lab-01.jpg",
+                    title: "Thermal & Fluid Mechanics (TMC) Lab",
+                  },
+                  {
+                    src: "/images/labs/mech-lab-02.jpg",
+                    title: "Central Machine Shop & Workshop",
+                  },
+                  {
+                    src: "/images/labs/mech-lab-03.jpg",
+                    title: "Heat Transfer & Fluid Machinery Lab",
+                  },
+                ].map((photo) => (
+                  <div
+                    key={photo.src}
+                    className="rounded-xl bg-[#f6f7fa] border border-slate-200 overflow-hidden shadow-xs"
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={photo.src}
+                        alt={photo.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <p className="px-4 py-3 text-sm font-bold text-[#083D6F]">
+                      {photo.title}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {program.id === "mca" && (
+              <div className="grid md:grid-cols-3 gap-6 pt-2">
+                {[
+                  {
+                    src: "/images/labs/mca-lab-01.jpg",
+                    title: "Central Computer Center & MCA Lab",
+                  },
+                  {
+                    src: "/images/labs/mca-lab-02.jpg",
+                    title: "Enterprise Software & Programming Lab",
+                  },
+                  {
+                    src: "/images/labs/mca-lab-03.jpg",
+                    title: "Application Development & UML Lab",
+                  },
+                ].map((photo) => (
+                  <div
+                    key={photo.src}
+                    className="rounded-xl bg-[#f6f7fa] border border-slate-200 overflow-hidden shadow-xs"
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={photo.src}
+                        alt={photo.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <p className="px-4 py-3 text-sm font-bold text-[#083D6F]">
+                      {photo.title}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 

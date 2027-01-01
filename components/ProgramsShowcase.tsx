@@ -4,6 +4,11 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { COLLEGE_INFO, ProgramItem, PROGRAMS } from "@/lib/spcoe-data";
 import {
+  normalizeIndianPhone,
+  submitWebsiteEnquiry,
+  validateIndianPhone,
+} from "@/lib/enquiry";
+import {
   ArrowRightIcon,
   CheckBadgeIcon,
   GraduationCapIcon,
@@ -54,15 +59,44 @@ export default function ProgramsShowcase({
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   function handleSelectProgram(prog: ProgramItem) {
     setSelectedId(prog.id);
     setFormData((prev) => ({ ...prev, program: prog.name }));
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!formData.fullName.trim() || !formData.phone.trim()) return;
+    setErrorMsg(null);
+
+    if (!formData.fullName.trim()) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+
+    const phoneError = validateIndianPhone(formData.phone);
+    if (phoneError) {
+      setErrorMsg(phoneError);
+      return;
+    }
+
+    setIsSubmitting(true);
+    const result = await submitWebsiteEnquiry({
+      fullName: formData.fullName,
+      phoneNumber: formData.phone,
+      email: formData.email,
+      program: formData.program,
+      message: formData.message,
+    });
+    setIsSubmitting(false);
+
+    if (!result.success) {
+      setErrorMsg(result.message);
+      return;
+    }
+
     setSubmitted(true);
   }
 
@@ -476,6 +510,11 @@ export default function ProgramsShowcase({
                 <h3 className="font-serif text-xl font-bold text-[#083D6F]">
                   Enquire About {selectedProgram?.shortName ?? title}
                 </h3>
+                {errorMsg && (
+                  <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-md px-3.5 py-2.5">
+                    {errorMsg}
+                  </p>
+                )}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">
@@ -498,12 +537,19 @@ export default function ProgramsShowcase({
                     </label>
                     <input
                       type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      pattern="[6-9][0-9]{9}"
                       required
                       value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
-                      placeholder="e.g. 98XXXXXXXX"
+                      onChange={(e) => {
+                        setErrorMsg(null);
+                        setFormData({
+                          ...formData,
+                          phone: normalizeIndianPhone(e.target.value),
+                        });
+                      }}
+                      placeholder="10-digit mobile number"
                       className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#083D6F]"
                     />
                   </div>
@@ -526,7 +572,7 @@ export default function ProgramsShowcase({
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">
-                      Select Program
+                      Program of Interest
                     </label>
                     <select
                       value={formData.program}
@@ -535,7 +581,7 @@ export default function ProgramsShowcase({
                       }
                       className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#083D6F]"
                     >
-                      {levelPrograms.map((p) => (
+                      {PROGRAMS.map((p) => (
                         <option key={p.id} value={p.name}>
                           {p.degree} — {p.name}
                         </option>
@@ -561,9 +607,10 @@ export default function ProgramsShowcase({
 
                 <button
                   type="submit"
-                  className="px-7 py-3 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] font-bold text-sm shadow-xs transition-colors"
+                  disabled={isSubmitting}
+                  className="px-7 py-3 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] disabled:opacity-60 text-[#083D6F] font-bold text-sm shadow-xs transition-colors"
                 >
-                  Submit Enquiry
+                  {isSubmitting ? "Submitting..." : "Submit Enquiry"}
                 </button>
               </form>
             )}

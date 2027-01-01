@@ -36,7 +36,7 @@ export default function Header() {
             </a>
           </div>
 
-          <div className="flex items-center gap-3 text-[11px] sm:text-xs">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs">
             <Link
               href="/info/iqac"
               className="hover:text-[#F7D117] transition-colors"
@@ -57,6 +57,12 @@ export default function Header() {
             >
               Grievance Redressal
             </Link>
+            <Link
+              href="/#enquiry"
+              className="ml-1 px-3 py-1 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] text-xs font-bold shadow-xs transition-colors whitespace-nowrap"
+            >
+              Apply Now
+            </Link>
           </div>
         </div>
       </div>
@@ -76,11 +82,11 @@ export default function Header() {
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="min-w-0 max-w-[210px] sm:max-w-[300px] xl:max-w-[225px] 2xl:max-w-[330px]">
+            <div className="min-w-0 max-w-[205px] sm:max-w-[290px] xl:max-w-[185px] 2xl:max-w-[260px]">
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#178BAA] truncate">
                 {COLLEGE_INFO.shortName} • Since 2009
               </p>
-              <p className="font-serif text-xs sm:text-[13.5px] font-bold text-[#083D6F] leading-snug">
+              <p className="font-serif text-xs sm:text-[13px] xl:text-[12.5px] 2xl:text-[13.5px] font-bold text-[#083D6F] leading-snug">
                 {COLLEGE_INFO.name}
               </p>
               <p className="hidden sm:block text-[10px] text-slate-500 truncate">
@@ -100,7 +106,7 @@ export default function Header() {
                 <div key={menu.label} className="relative group">
                   <Link
                     href={menu.href}
-                    className="inline-flex items-center gap-1 px-2 py-2 text-[13px] font-semibold text-[#083D6F] hover:text-[#0D92FF] hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-0.5 px-1.5 2xl:px-2 py-2 text-[12px] 2xl:text-[13px] font-semibold text-[#083D6F] hover:text-[#0D92FF] hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap"
                   >
                     <span>{menu.label}</span>
                     {menu.items && (
@@ -127,12 +133,12 @@ export default function Header() {
                         } top-full pt-1.5 z-50 min-w-[240px]`}
                     >
                       <div className="bg-white rounded-lg shadow-xl border border-slate-200 py-1.5">
-                        {menu.items.map((sub) => (
-                          <div key={sub.label} className="relative group/sub">
-                            <Link
-                              href={sub.href}
-                              className="flex items-center justify-between px-4 py-2 text-[13px] font-medium text-slate-700 hover:bg-[#083D6F] hover:text-white transition-colors"
-                            >
+                        {menu.items.map((sub) => {
+                          const isExternal = sub.href.startsWith("http");
+                          const linkClass =
+                            "flex items-center justify-between px-4 py-2 text-[13px] font-medium text-slate-700 hover:bg-[#083D6F] hover:text-white transition-colors";
+                          const linkContent = (
+                            <>
                               <span>{sub.label}</span>
                               {sub.children && (
                                 <svg
@@ -149,7 +155,24 @@ export default function Header() {
                                   />
                                 </svg>
                               )}
-                            </Link>
+                            </>
+                          );
+                          return (
+                          <div key={sub.label} className="relative group/sub">
+                            {isExternal ? (
+                              <a
+                                href={sub.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={linkClass}
+                              >
+                                {linkContent}
+                              </a>
+                            ) : (
+                              <Link href={sub.href} className={linkClass}>
+                                {linkContent}
+                              </Link>
+                            )}
 
                             {/* Second-Level Flyout (Mandatory Disclosure / Statutory Committees) */}
                             {sub.children && (
@@ -168,7 +191,8 @@ export default function Header() {
                               </div>
                             )}
                           </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -176,23 +200,10 @@ export default function Header() {
               );
             })}
 
-            {/* Primary CTA per Brand Guidelines: Yellow Fill (#F7D117) + Blue Text (#083D6F) */}
-            <Link
-              href="/#enquiry"
-              className="ml-1.5 px-3.5 py-2 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] text-[13px] font-bold shadow-xs transition-colors whitespace-nowrap"
-            >
-              Apply Now
-            </Link>
           </nav>
 
           {/* Mobile / Tablet Menu Toggle */}
           <div className="flex items-center gap-2 xl:hidden">
-            <Link
-              href="/#enquiry"
-              className="hidden sm:inline-block px-3.5 py-2 rounded-md bg-[#F7D117] text-[#083D6F] text-xs font-bold"
-            >
-              Apply Now
-            </Link>
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -227,13 +238,25 @@ export default function Header() {
                       <div className="pl-4 pb-2 space-y-1">
                         {menu.items.map((sub) => (
                           <div key={sub.label}>
-                            <Link
-                              href={sub.href}
-                              onClick={() => setMobileOpen(false)}
-                              className="block px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-[#083D6F]"
-                            >
-                              {sub.label}
-                            </Link>
+                            {sub.href.startsWith("http") ? (
+                              <a
+                                href={sub.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setMobileOpen(false)}
+                                className="block px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-[#083D6F]"
+                              >
+                                {sub.label}
+                              </a>
+                            ) : (
+                              <Link
+                                href={sub.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="block px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-[#083D6F]"
+                              >
+                                {sub.label}
+                              </Link>
+                            )}
                             {sub.children && (
                               <div className="pl-4 space-y-1 border-l border-slate-200 ml-3">
                                 {sub.children.map((child) => (

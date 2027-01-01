@@ -140,9 +140,11 @@ export default function AboutAndPrincipal() {
 
             <div className="relative space-y-5">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-xl bg-[#F7D117] text-[#083D6F] flex items-center justify-center shrink-0">
-                  <GraduationCapIcon className="w-9 h-9" />
-                </div>
+                <img
+                  src="/images/principal.jpg"
+                  alt={COLLEGE_INFO.principal.name}
+                  className="w-20 h-20 rounded-xl object-cover border-2 border-[#F7D117] shrink-0 shadow-sm"
+                />
                 <div>
                   <span className="text-xs font-bold uppercase tracking-widest text-[#F7D117]">
                     From the Principal&apos;s Desk

@@ -74,18 +74,21 @@ export default function SecretaryDeskPage() {
             {/* Left Sidebar: Profile Card */}
             <aside className="lg:col-span-4 space-y-6">
               <div className="bg-[#083D6F] text-white rounded-xl p-6 shadow-md border-t-4 border-[#F7D117] space-y-5">
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-xl bg-[#F7D117] text-[#083D6F] flex items-center justify-center shrink-0">
-                    <GraduationCapIcon className="w-9 h-9" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#F7D117]">
-                      Secretary, SGMSPM
-                    </p>
-                    <h2 className="font-serif text-xl font-bold leading-snug">
-                      Hon. Shri. Vaibhav Vilasrao Tambe
-                    </h2>
-                  </div>
+                <div className="rounded-xl overflow-hidden border-2 border-[#F7D117] bg-slate-900">
+                  <img
+                    src="/images/secretary.jpg"
+                    alt="Hon. Shri. Vaibhav Vilasrao Tambe - Secretary, SGMSPM"
+                    className="w-full h-72 object-cover object-top"
+                  />
+                </div>
+
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#F7D117]">
+                    Secretary, SGMSPM
+                  </p>
+                  <h2 className="font-serif text-xl font-bold leading-snug mt-0.5">
+                    Hon. Shri. Vaibhav Vilasrao Tambe
+                  </h2>
                 </div>
 
                 <div className="bg-white/10 rounded-lg p-4 space-y-1.5 text-sm">

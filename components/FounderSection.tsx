@@ -35,10 +35,12 @@ export default function FounderSection() {
         <div className="rounded-2xl bg-[#083D6F] text-white p-6 sm:p-10 shadow-md border-l-8 border-[#F7D117] grid lg:grid-cols-12 gap-8 items-center">
           {/* Left: Founder Identity & Tribute */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-[#F7D117] text-[#083D6F] flex items-center justify-center shrink-0">
-                <GraduationCapIcon className="w-7 h-7" />
-              </div>
+            <div className="flex items-center gap-4">
+              <img
+                src="/images/founder.jpg"
+                alt="Late Shri Vilasrao Tambe - Founder, SGMSPM"
+                className="w-20 h-24 rounded-xl object-cover object-top border-2 border-[#F7D117] shrink-0 shadow-sm"
+              />
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-[#F7D117]">
                   Our Visionary Founder • SGMSPM

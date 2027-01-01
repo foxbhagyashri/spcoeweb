@@ -17,7 +17,16 @@ export function generateStaticParams() {
       page.slug !== "secretary-desk" &&
       page.slug !== "governing-body" &&
       page.slug !== "post-graduate-programs" &&
-      page.slug !== "careers"
+      page.slug !== "careers" &&
+      page.slug !== "fee-structure" &&
+      page.slug !== "admissions" &&
+      page.slug !== "institute-level-acap" &&
+      page.slug !== "online-grievance-redressal" &&
+      page.slug !== "aicte-feedback" &&
+      page.slug !== "iqac" &&
+      page.slug !== "examination-section" &&
+      page.slug !== "library" &&
+      page.slug !== "student-clubs"
   ).map((page) => ({
     slug: page.slug,
   }));
