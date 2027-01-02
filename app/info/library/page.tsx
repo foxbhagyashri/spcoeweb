@@ -234,8 +234,29 @@ export default function LibraryPage() {
                 </div>
               </div>
 
-              {/* Library Facilities */}
-              <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#083D6F] shadow-sm p-6 sm:p-8 space-y-4">
+              {/* Right Column: Librarian Profile + Library Facilities */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="bg-[#083D6F] text-white rounded-2xl p-6 shadow-md border-t-4 border-[#F7D117] flex items-center gap-4">
+                  <img
+                    src="/images/librarian.jpg"
+                    alt="Mr. Badhe Shyamrao Balu - Librarian, SPCOE Central Library"
+                    className="w-24 h-28 rounded-xl object-cover object-top border-2 border-[#F7D117] bg-white shrink-0"
+                  />
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#F7D117]">
+                      Librarian
+                    </span>
+                    <h2 className="font-serif text-xl font-bold text-white mt-0.5 leading-snug">
+                      Mr. Badhe Shyamrao Balu
+                    </h2>
+                    <p className="text-xs text-blue-100 mt-1">
+                      Central Library, Sharadchandra Pawar College of Engineering
+                    </p>
+                  </div>
+                </div>
+
+                {/* Library Facilities */}
+                <div className="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#083D6F] shadow-sm p-6 sm:p-8 space-y-4">
                 <div>
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#178BAA]">
                     Resources &amp; Services
@@ -256,6 +277,7 @@ export default function LibraryPage() {
                     </li>
                   ))}
                 </ul>
+                </div>
               </div>
             </div>
 

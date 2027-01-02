@@ -44,8 +44,11 @@ export async function submitWebsiteEnquiry(
     utmCampaign: params?.get("utm_campaign") ?? null,
   };
 
+  const endpoint =
+    process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT || "/api/enquiry";
+
   try {
-    const res = await fetch("/api/enquiry", {
+    const res = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

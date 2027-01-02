@@ -187,15 +187,7 @@ export const NAV_MENUS: NavMenuItem[] = [
   },
   {
     label: "Training & Placement",
-    href: "/#placements",
-    items: [
-      { label: "Training & Placement Cell", href: "/#placements" },
-      { label: "Student Placements", href: "/#student-placements" },
-      {
-        label: "Institution Industry Cell (IIIC)",
-        href: "/info/institution-industry-cell",
-      },
-    ],
+    href: "/info/training-and-placement",
   },
   {
     label: "ERP Login",
@@ -404,36 +396,42 @@ export const CAMPUS_MOSAIC = [
     subtitle: "200+ Capacity Boys & Girls Hostels",
     span: "col-span-2 row-span-2",
     gradient: "from-[#083D6F] to-[#178BAA]",
+    image: "/images/campus/campus-01.jpg",
   },
   {
     title: "Modern Engineering Labs",
     subtitle: "AI, VLSI, CAD & Computing",
     span: "",
     gradient: "from-[#00B1D5] to-[#083D6F]",
+    image: "/images/campus/campus-02.jpg",
   },
   {
     title: "Sports & Gymkhana",
     subtitle: "Indoor & Outdoor Grounds",
     span: "",
     gradient: "from-[#178BAA] to-[#05294C]",
+    image: "/images/campus/campus-03.jpg",
   },
   {
     title: "Central Library",
     subtitle: "Print & Digital Journals",
     span: "",
     gradient: "from-[#083D6F] to-[#0D92FF]",
+    image: "/images/campus/campus-04.jpg",
   },
   {
-    title: "Cultural Events",
-    subtitle: "Annual Fest & Seminars",
+    title: "Campus & Community Drives",
+    subtitle: "Blood Donation & Social Initiatives",
     span: "",
     gradient: "from-[#FF7A0D] to-[#083D6F]",
+    image: "/images/campus/campus-05.jpg",
   },
   {
     title: "Clubs, NSS & IIIC Chapters",
     subtitle: "Student Innovation & Community Outreach",
     span: "col-span-2",
     gradient: "from-[#05294C] to-[#083D6F]",
+    image: "/images/campus/campus-06.jpg",
   },
 ];
 

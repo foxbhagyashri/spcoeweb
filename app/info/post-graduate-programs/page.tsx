@@ -4,28 +4,34 @@ import { InstitutionalFooter } from "@/components/AdmissionEnquiryAndFooter";
 
 const PG_FEES = [
   {
-    category: "Open / General Category",
-    tuitionStatus: "Standard FRA Fee",
-    applicableFee: "100% Tuition + Development Fee",
-    remarks: "As approved by Fee Regulating Authority (FRA), Maharashtra",
+    category: "M.E. — Full FRA Fee (A.Y. 2026–27)",
+    tuitionStatus: "Tuition ₹64,035 + Dev ₹8,965",
+    applicableFee: "₹73,000 Total Fee",
+    remarks: "M.E. Boys: ₹40,982 | Girls / DT-VJ-NT-SBC: ₹8,965 | SC/ST: ₹0",
   },
   {
-    category: "OBC / EBC / EWS / SEBC",
-    tuitionStatus: "50% Tuition Waiver",
-    applicableFee: "50% Tuition + 100% Development Fee",
-    remarks: "Applicable for eligible CAP-admitted candidates via MahaDBT",
+    category: "MCA — OPEN / OBC / EBC / EWS / SEBC (Boys)",
+    tuitionStatus: "Tuition ₹40,909 + Dev ₹8,182",
+    applicableFee: "₹49,091 Total Fee",
+    remarks: "A.Y. 2026–27 category-wise fee via CAP / MahaDBT",
   },
   {
-    category: "SC / ST / VJNT / SBC",
-    tuitionStatus: "100% Tuition Waiver",
-    applicableFee: "0% Tuition Fee (Nominal Exam/Univ Fee)",
+    category: "MCA — OPEN / OBC / EBC / EWS / SEBC (Girls)",
+    tuitionStatus: "Tuition ₹0 + Dev ₹8,182",
+    applicableFee: "₹8,182 Total Fee",
+    remarks: "100% Tuition Fee waiver for eligible girl candidates",
+  },
+  {
+    category: "M.E. & MCA — SC / ST (Boys & Girls)",
+    tuitionStatus: "Tuition ₹0 + Dev ₹0",
+    applicableFee: "₹0 Total Fee",
     remarks: "Subject to valid Caste, Validity & Income documents on MahaDBT",
   },
   {
-    category: "GATE Qualified (M.E.)",
-    tuitionStatus: "Merit / Stipend Norms",
-    applicableFee: "As per AICTE / DTE Guidelines",
-    remarks: "Priority in M.E. CAP allotment under DTE Code 06322",
+    category: "MCA — DT / VJ / NT / SBC & TFWS (Boys & Girls)",
+    tuitionStatus: "Tuition ₹0 + Dev ₹8,182",
+    applicableFee: "₹8,182 Total Fee",
+    remarks: "100% Tuition Fee waiver as per DTE / MahaDBT norms",
   },
 ];
 

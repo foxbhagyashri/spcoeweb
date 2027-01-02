@@ -519,15 +519,36 @@ export default async function ProgramDetailPage({
                   {extra.facultyHighlight}
                 </p>
               </div>
-              <div className="lg:col-span-4 bg-[#083D6F] text-white rounded-xl p-5 space-y-2">
-                <p className="text-xs font-bold uppercase text-[#F7D117]">
-                  Student Support
-                </p>
-                <p className="text-sm font-semibold">
-                  1:15 Mentor-Mentee Guidance • Technical Clubs • Research &amp;
-                  Paper Publishing Support
-                </p>
-              </div>
+              {program.id === "mech" ? (
+                <div className="lg:col-span-4 bg-[#083D6F] text-white rounded-xl p-5 flex items-center gap-4 border-t-4 border-[#F7D117]">
+                  <img
+                    src="/images/hod-mech.jpg"
+                    alt="Prof. Jadhav Sachin Zambhar - HOD Mechanical Engineering"
+                    className="w-20 h-24 rounded-xl object-cover object-top border-2 border-[#F7D117] bg-white shrink-0"
+                  />
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#F7D117]">
+                      Head of Department
+                    </p>
+                    <p className="font-serif text-base font-bold text-white leading-snug">
+                      Prof. Jadhav Sachin Zambhar
+                    </p>
+                    <p className="text-xs text-blue-100">
+                      Department of Mechanical Engineering
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <div className="lg:col-span-4 bg-[#083D6F] text-white rounded-xl p-5 space-y-2">
+                  <p className="text-xs font-bold uppercase text-[#F7D117]">
+                    Student Support
+                  </p>
+                  <p className="text-sm font-semibold">
+                    1:15 Mentor-Mentee Guidance • Technical Clubs • Research &amp;
+                    Paper Publishing Support
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -598,23 +619,39 @@ export default async function ProgramDetailPage({
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-[#178BAA]">
-                  06 • Program Fees &amp; Deposit
+                  06 • Program Fees &amp; Deposit (A.Y. 2026–27)
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#083D6F] mt-1">
                   Program Fees &amp; Refundable Caution Money Deposit
                 </h2>
                 <p className="text-slate-600 text-sm sm:text-base mt-1.5 max-w-2xl">
-                  Fees are strictly regulated by the Fee Regulating Authority
-                  (FRA), Government of Maharashtra, with MahaDBT scholarship
-                  concessions.
+                  Official category-wise {program.degree} fee structure for A.Y.
+                  2026–27 as regulated by the Fee Regulating Authority (FRA),
+                  Government of Maharashtra.
                 </p>
               </div>
-              <Link
-                href="/info/scholarships"
-                className="px-5 py-2.5 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] text-sm font-bold self-start transition-colors"
-              >
-                Explore Scholarships →
-              </Link>
+              <div className="flex flex-wrap gap-3 self-start">
+                <a
+                  href={
+                    program.degree === "MCA"
+                      ? "/docs/FEES-DETAILS-MCA-2026-27.pdf"
+                      : program.degree === "M.E."
+                        ? "/docs/FEES-DETAILS-ME-2026-27.pdf"
+                        : "/docs/BE-FEES-DETAILS-26-27.pdf"
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 rounded-md bg-[#083D6F] hover:bg-[#05294c] text-white text-sm font-bold transition-colors"
+                >
+                  View Official Fee PDF
+                </a>
+                <Link
+                  href="/info/scholarships"
+                  className="px-5 py-2.5 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] text-sm font-bold transition-colors"
+                >
+                  Explore Scholarships →
+                </Link>
+              </div>
             </div>
 
             <div className="grid lg:grid-cols-12 gap-6 items-start">
@@ -623,51 +660,155 @@ export default async function ProgramDetailPage({
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-[#083D6F] text-white text-xs uppercase tracking-wider">
-                        <th className="py-3.5 px-5 font-bold">Category</th>
-                        <th className="py-3.5 px-5 font-bold">
-                          Tuition Concession
+                        <th className="py-3.5 px-4 font-bold">Category</th>
+                        <th className="py-3.5 px-4 font-bold">Tuition Fee</th>
+                        <th className="py-3.5 px-4 font-bold">
+                          Development Fee
                         </th>
-                        <th className="py-3.5 px-5 font-bold">
-                          Fee Applicability
-                        </th>
+                        <th className="py-3.5 px-4 font-bold">Other Fee</th>
+                        <th className="py-3.5 px-4 font-bold">Total Fee</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200 text-sm">
-                      <tr className="hover:bg-[#f6f7fa]">
-                        <td className="py-3.5 px-5 font-bold text-[#083D6F]">
-                          Open / General
-                        </td>
-                        <td className="py-3.5 px-5">Standard FRA Fee</td>
-                        <td className="py-3.5 px-5 text-slate-700">
-                          100% Tuition + Development Fee
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-[#f6f7fa]">
-                        <td className="py-3.5 px-5 font-bold text-[#083D6F]">
-                          OBC / EBC / EWS / SEBC
-                        </td>
-                        <td className="py-3.5 px-5">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#F7D117]/30 text-[#083D6F] text-xs font-bold">
-                            50% Tuition Waiver
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-5 text-slate-700">
-                          50% Tuition + 100% Development Fee
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-[#f6f7fa]">
-                        <td className="py-3.5 px-5 font-bold text-[#083D6F]">
-                          SC / ST / VJNT / SBC / TFWS
-                        </td>
-                        <td className="py-3.5 px-5">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#F7D117]/30 text-[#083D6F] text-xs font-bold">
-                            100% Tuition Waiver
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-5 text-slate-700">
-                          0% Tuition Fee (Nominal Univ/Exam Fee)
-                        </td>
-                      </tr>
+                      {(program.degree === "MCA"
+                        ? [
+                          {
+                            cat: "OPEN / OBC / EBC / EWS / SEBC (Boys)",
+                            tuition: "₹40,909",
+                            dev: "₹8,182",
+                            other: "₹0",
+                            total: "₹49,091",
+                          },
+                          {
+                            cat: "OPEN / OBC / EBC / EWS / SEBC (Girls)",
+                            tuition: "₹0",
+                            dev: "₹8,182",
+                            other: "₹0",
+                            total: "₹8,182",
+                          },
+                          {
+                            cat: "SC / ST (Boys & Girls)",
+                            tuition: "₹0",
+                            dev: "₹0",
+                            other: "₹0",
+                            total: "₹0",
+                          },
+                          {
+                            cat: "DT / VJ / NT / SBC (Boys & Girls)",
+                            tuition: "₹0",
+                            dev: "₹8,182",
+                            other: "₹0",
+                            total: "₹8,182",
+                          },
+                          {
+                            cat: "TFWS (Boys & Girls)",
+                            tuition: "₹0",
+                            dev: "₹8,182",
+                            other: "₹0",
+                            total: "₹8,182",
+                          },
+                        ]
+                        : program.degree === "M.E."
+                          ? [
+                            {
+                              cat: "Full FRA Approved Fee (M.E.)",
+                              tuition: "₹64,035",
+                              dev: "₹8,965",
+                              other: "₹0",
+                              total: "₹73,000",
+                            },
+                            {
+                              cat: "OPEN / OBC / EBC / EWS / SEBC (Boys)",
+                              tuition: "₹32,017",
+                              dev: "₹8,965",
+                              other: "₹0",
+                              total: "₹40,982",
+                            },
+                            {
+                              cat: "OPEN / OBC / EBC / EWS / SEBC (Girls)",
+                              tuition: "₹0",
+                              dev: "₹8,965",
+                              other: "₹0",
+                              total: "₹8,965",
+                            },
+                            {
+                              cat: "SC / ST (Boys & Girls)",
+                              tuition: "₹0",
+                              dev: "₹0",
+                              other: "₹0",
+                              total: "₹0",
+                            },
+                            {
+                              cat: "DT / VJ / NT / SBC (Boys & Girls)",
+                              tuition: "₹0",
+                              dev: "₹8,965",
+                              other: "₹0",
+                              total: "₹8,965",
+                            },
+                          ]
+                          : [
+                            {
+                              cat: "Full FRA Approved Fee (B.E.)",
+                              tuition: "₹67,901",
+                              dev: "₹9,099",
+                              other: "₹0",
+                              total: "₹77,000",
+                            },
+                            {
+                              cat: "OPEN / OBC / EBC / EWS / SEBC (Boys)",
+                              tuition: "₹33,950",
+                              dev: "₹9,099",
+                              other: "₹0",
+                              total: "₹43,049",
+                            },
+                            {
+                              cat: "OPEN / OBC / EBC / EWS / SEBC (Girls)",
+                              tuition: "₹0",
+                              dev: "₹9,099",
+                              other: "₹0",
+                              total: "₹9,099",
+                            },
+                            {
+                              cat: "SC / ST (Boys & Girls)",
+                              tuition: "₹0",
+                              dev: "₹0",
+                              other: "₹0",
+                              total: "₹0",
+                            },
+                            {
+                              cat: "DT / VJ / NT / SBC (Boys & Girls)",
+                              tuition: "₹0",
+                              dev: "₹9,099",
+                              other: "₹0",
+                              total: "₹9,099",
+                            },
+                            {
+                              cat: "TFWS (Boys & Girls)",
+                              tuition: "₹0",
+                              dev: "₹9,099",
+                              other: "₹0",
+                              total: "₹9,099",
+                            },
+                          ]
+                      ).map((row) => (
+                        <tr key={row.cat} className="hover:bg-[#f6f7fa]">
+                          <td className="py-3 px-4 font-bold text-[#083D6F]">
+                            {row.cat}
+                          </td>
+                          <td className="py-3 px-4 text-slate-700">
+                            {row.tuition}
+                          </td>
+                          <td className="py-3 px-4 text-slate-700">
+                            {row.dev}
+                          </td>
+                          <td className="py-3 px-4 text-slate-700">
+                            {row.other}
+                          </td>
+                          <td className="py-3 px-4 font-extrabold text-[#083D6F]">
+                            {row.total}
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>

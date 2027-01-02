@@ -106,18 +106,26 @@ export default function HomeHighlights() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[150px] gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[160px] sm:auto-rows-[180px] gap-3">
             {CAMPUS_MOSAIC.map((tile) => (
               <div
                 key={tile.title}
-                className={`${tile.span} rounded-lg bg-gradient-to-br ${tile.gradient} p-5 text-white flex flex-col justify-end shadow-sm`}
+                className={`${tile.span} group relative overflow-hidden rounded-xl bg-gradient-to-br ${tile.gradient} p-5 text-white flex flex-col justify-end shadow-sm`}
               >
-                <h3 className="font-serif text-lg sm:text-xl font-bold leading-snug">
-                  {tile.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-200 mt-1">
-                  {tile.subtitle}
-                </p>
+                <img
+                  src={tile.image}
+                  alt={tile.title}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#05294C]/85 via-[#083D6F]/25 to-transparent" />
+                <div className="relative z-10">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold leading-snug">
+                    {tile.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-200 mt-1">
+                    {tile.subtitle}
+                  </p>
+                </div>
               </div>
             ))}
           </div>

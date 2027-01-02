@@ -1,9 +1,8 @@
-import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { normalizeIndianPhone, validateIndianPhone } from "@/lib/enquiry";
 
 const WEBHOOK_URL = "https://spcoe.foxaircomm.co.in/api/webhook-leads/lead";
-const WEBHOOK_SECRET = "My_Webhook_Secret_Key";
+const INTEGRATION_KEY = "622e1e12-a5e9-45ff-a1f4-5e09d9720ee5";
 
 export async function POST(request: NextRequest) {
   try {
@@ -34,7 +33,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Split full name into first and last name (matching PHP explode(' ', $fullName, 2))
     const spaceIdx = fullName.indexOf(" ");
     const firstName = spaceIdx === -1 ? fullName : fullName.slice(0, spaceIdx);
     const lastName =
@@ -43,36 +41,24 @@ export async function POST(request: NextRequest) {
     const selectedProgram = String(body.program ?? "").trim();
 
     const payload = {
+      integrationKey: INTEGRATION_KEY,
       firstName,
       lastName,
+      fullName,
       email: String(body.email ?? "").trim(),
       phoneNumber: phoneDigits,
-      city: String(body.city ?? "").trim(),
-      subSource: "website_form",
       program: selectedProgram,
       course: selectedProgram,
-      landingPageUrl: String(body.landingPageUrl ?? ""),
-      referringUrl: String(body.referringUrl ?? ""),
-      utmSource: body.utmSource ?? null,
-      utmMedium: body.utmMedium ?? null,
-      utmCampaign: body.utmCampaign ?? null,
+      city: String(body.city ?? "").trim(),
+      subSource: "website_form",
     };
-
-    const jsonPayload = JSON.stringify(payload);
-    const signature =
-      "sha256=" +
-      crypto
-        .createHmac("sha256", WEBHOOK_SECRET)
-        .update(jsonPayload)
-        .digest("hex");
 
     const webhookResponse = await fetch(WEBHOOK_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Webhook-Signature": signature,
       },
-      body: jsonPayload,
+      body: JSON.stringify(payload),
     });
 
     const rawText = await webhookResponse.text();

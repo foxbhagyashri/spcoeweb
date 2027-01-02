@@ -4,28 +4,34 @@ import { InstitutionalFooter } from "@/components/AdmissionEnquiryAndFooter";
 
 const UG_FEES = [
   {
-    category: "Open / General Category",
-    tuitionStatus: "Standard FRA Fee",
-    applicableFee: "100% Tuition + Development Fee",
+    category: "Full FRA Approved Fee (B.E. 2026–27)",
+    tuitionStatus: "Tuition ₹67,901 + Dev ₹9,099",
+    applicableFee: "₹77,000 Total Fee",
     remarks: "As approved by Fee Regulating Authority (FRA), Maharashtra",
   },
   {
-    category: "OBC / EBC / EWS / SEBC",
-    tuitionStatus: "50% Tuition Waiver",
-    applicableFee: "50% Tuition + 100% Development Fee",
+    category: "OPEN / OBC / EBC / EWS / SEBC (Boys)",
+    tuitionStatus: "Tuition ₹33,950 + Dev ₹9,099",
+    applicableFee: "₹43,049 Total Fee",
     remarks: "Via MahaDBT Scholarship Portal for eligible CAP candidates",
   },
   {
-    category: "SC / ST / VJNT / SBC / TFWS",
-    tuitionStatus: "100% Tuition Waiver",
-    applicableFee: "0% Tuition Fee (Nominal Exam/Univ Fee)",
+    category: "OPEN / OBC / EBC / EWS / SEBC (Girls)",
+    tuitionStatus: "Tuition ₹0 + Dev ₹9,099",
+    applicableFee: "₹9,099 Total Fee",
+    remarks: "100% Tuition Fee waiver for eligible girl students",
+  },
+  {
+    category: "SC / ST (Boys & Girls)",
+    tuitionStatus: "Tuition ₹0 + Dev ₹0",
+    applicableFee: "₹0 Total Fee",
     remarks: "Subject to Maharashtra Govt. MahaDBT verification & CAP allotment",
   },
   {
-    category: "Direct Second Year (DSE)",
-    tuitionStatus: "Category-Wise Applicable",
-    applicableFee: "3 Years (6 Semesters) Track",
-    remarks: "For Diploma in Engineering graduates via DTE CAP rounds",
+    category: "DT / VJ / NT / SBC & TFWS (Boys & Girls)",
+    tuitionStatus: "Tuition ₹0 + Dev ₹9,099",
+    applicableFee: "₹9,099 Total Fee",
+    remarks: "100% Tuition Fee waiver as per DTE / MahaDBT norms",
   },
 ];
 

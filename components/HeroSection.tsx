@@ -10,7 +10,8 @@ interface HeroSlide {
   id: string;
   tabLabel: string;
   tabSummary: string;
-  image: string;
+  image?: string;
+  video?: string;
   alt: string;
   eyebrow: string;
   headline: string;
@@ -20,6 +21,19 @@ interface HeroSlide {
 }
 
 const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "campus-video",
+    tabLabel: "Campus Tour",
+    tabSummary: "Watch SPCOE Otur Campus, Labs & Student Life",
+    video: "/videos/spcoe-website.mp4",
+    alt: "Sharadchandra Pawar College of Engineering campus tour video",
+    eyebrow: `Welcome to SPCOE • DTE Code ${COLLEGE_INFO.dteCode} • Since 2009`,
+    headline: "Empowering Future Engineers Through Innovation & Excellence",
+    subtext:
+      "NAAC 'A' Grade Accredited & AICTE Approved engineering campus at Dumbarwadi (Otur), Dist. Pune — offering B.E., M.E., and MCA programs.",
+    primaryCta: { label: "Explore Programs", href: "/#programs" },
+    secondaryCta: { label: "Admission Enquiry", href: "/#enquiry" },
+  },
   {
     id: "scholarships",
     tabLabel: "Scholarships",
@@ -131,134 +145,150 @@ export default function HeroSection() {
               }`}
             aria-hidden={idx !== activeIndex}
           >
-            <Image
-              src={slide.image}
-              alt={slide.alt}
-              fill
-              priority={idx === 0}
-              sizes="100vw"
-              className="object-cover object-center"
-            />
+            {slide.video ? (
+              <video
+                src={slide.video}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label={slide.alt}
+                className="w-full h-full object-cover object-center"
+              />
+            ) : slide.image ? (
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            ) : null}
           </div>
         ))}
 
-        {/* Light Academic Blue Overlay */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#083D6F]/75 via-[#0E5BA8]/55 to-[#178BAA]/25" />
+        {/* Light Academic Blue Overlay (hidden on video-only slide) */}
+        {!currentSlide.video && (
+          <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#083D6F]/75 via-[#0E5BA8]/55 to-[#178BAA]/25" />
+        )}
 
-        {/* Foreground Content */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-14 lg:pb-22">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            {/* Left Slide Content */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7D117] text-[#083D6F] text-xs font-extrabold tracking-wide">
-                  <CheckBadgeIcon className="w-4 h-4" />
-                  {COLLEGE_INFO.naacGrade}
-                </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
-                  AICTE Approved • SPPU Affiliated
-                </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
-                  DTE CAP Code: {COLLEGE_INFO.dteCode}
-                </span>
-              </div>
-
-              <p className="text-[#F7D117] text-xs sm:text-sm font-bold uppercase tracking-widest">
-                {currentSlide.eyebrow}
-              </p>
-
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[48px] font-bold leading-tight text-white">
-                {currentSlide.headline}
-              </h1>
-
-              <p className="flex items-center gap-2 text-slate-200 text-sm sm:text-base">
-                <MapPinIcon className="w-4 h-4 text-[#F7D117] shrink-0" />
-                <span>
-                  {COLLEGE_INFO.trustName} {COLLEGE_INFO.name},{" "}
-                  {COLLEGE_INFO.locationTag}
-                </span>
-              </p>
-
-              <p className="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl">
-                {currentSlide.subtext}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  href={currentSlide.primaryCta.href}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] font-bold text-sm sm:text-base shadow-md transition-all"
-                >
-                  <span>{currentSlide.primaryCta.label}</span>
-                  <ArrowRightIcon className="w-4 h-4" />
-                </Link>
-                {currentSlide.secondaryCta.href.startsWith("http") ? (
-                  <a
-                    href={currentSlide.secondaryCta.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-transparent hover:bg-white/10 border-2 border-white text-white font-semibold text-sm sm:text-base transition-all"
-                  >
-                    <span>{currentSlide.secondaryCta.label}</span>
-                  </a>
-                ) : (
-                  <Link
-                    href={currentSlide.secondaryCta.href}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-transparent hover:bg-white/10 border-2 border-white text-white font-semibold text-sm sm:text-base transition-all"
-                  >
-                    <span>{currentSlide.secondaryCta.label}</span>
-                  </Link>
-                )}
-              </div>
-            </div>
-
-            {/* Right: Interactive 5 Key Pillars Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-xl bg-[#083D6F]/65 backdrop-blur-md border border-white/25 p-5 sm:p-6 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-white/15 pb-3 mb-3">
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#F7D117]">
-                    SPCOE Key Pillars
-                  </p>
-                  <span className="text-[11px] text-slate-300">
-                    Click to preview
+        {/* Foreground Content (hidden on 1st video slide; continues from 2nd slide) */}
+        {!currentSlide.video && (
+          <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-14 lg:pb-22">
+            <div className="grid lg:grid-cols-12 gap-8 items-center">
+              {/* Left Slide Content */}
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7D117] text-[#083D6F] text-xs font-extrabold tracking-wide">
+                    <CheckBadgeIcon className="w-4 h-4" />
+                    {COLLEGE_INFO.naacGrade}
+                  </span>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
+                    AICTE Approved • SPPU Affiliated
+                  </span>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
+                    DTE CAP Code: {COLLEGE_INFO.dteCode}
                   </span>
                 </div>
 
-                <div className="space-y-2">
-                  {HERO_SLIDES.map((pillar, idx) => {
-                    const isActive = idx === activeIndex;
-                    return (
-                      <button
-                        key={pillar.id}
-                        type="button"
-                        onClick={() => setActiveIndex(idx)}
-                        className={`w-full text-left px-3.5 py-2.5 rounded-lg border transition-all flex items-start justify-between gap-3 ${isActive
-                          ? "bg-[#F7D117] text-[#083D6F] border-[#F7D117] shadow-sm"
-                          : "bg-white/5 hover:bg-white/15 text-white border-white/10"
-                          }`}
-                      >
-                        <div className="min-w-0">
-                          <p className="font-bold text-sm leading-snug">
-                            {pillar.tabLabel}
-                          </p>
-                          <p
-                            className={`text-xs mt-0.5 truncate ${isActive ? "text-[#05294c]" : "text-slate-300"
-                              }`}
-                          >
-                            {pillar.tabSummary}
-                          </p>
-                        </div>
-                        <ArrowRightIcon
-                          className={`w-4 h-4 shrink-0 mt-1 ${isActive ? "text-[#083D6F]" : "text-[#F7D117]"
+                <p className="text-[#F7D117] text-xs sm:text-sm font-bold uppercase tracking-widest">
+                  {currentSlide.eyebrow}
+                </p>
+
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-[48px] font-bold leading-tight text-white">
+                  {currentSlide.headline}
+                </h1>
+
+                <p className="flex items-center gap-2 text-slate-200 text-sm sm:text-base">
+                  <MapPinIcon className="w-4 h-4 text-[#F7D117] shrink-0" />
+                  <span>
+                    {COLLEGE_INFO.trustName} {COLLEGE_INFO.name},{" "}
+                    {COLLEGE_INFO.locationTag}
+                  </span>
+                </p>
+
+                <p className="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl">
+                  {currentSlide.subtext}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <Link
+                    href={currentSlide.primaryCta.href}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] font-bold text-sm sm:text-base shadow-md transition-all"
+                  >
+                    <span>{currentSlide.primaryCta.label}</span>
+                    <ArrowRightIcon className="w-4 h-4" />
+                  </Link>
+                  {currentSlide.secondaryCta.href.startsWith("http") ? (
+                    <a
+                      href={currentSlide.secondaryCta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-transparent hover:bg-white/10 border-2 border-white text-white font-semibold text-sm sm:text-base transition-all"
+                    >
+                      <span>{currentSlide.secondaryCta.label}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={currentSlide.secondaryCta.href}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-transparent hover:bg-white/10 border-2 border-white text-white font-semibold text-sm sm:text-base transition-all"
+                    >
+                      <span>{currentSlide.secondaryCta.label}</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+
+              {/* Right: Interactive 5 Key Pillars Card */}
+              <div className="lg:col-span-5">
+                <div className="rounded-xl bg-[#083D6F]/65 backdrop-blur-md border border-white/25 p-5 sm:p-6 shadow-2xl">
+                  <div className="flex items-center justify-between border-b border-white/15 pb-3 mb-3">
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#F7D117]">
+                      SPCOE Key Pillars
+                    </p>
+                    <span className="text-[11px] text-slate-300">
+                      Click to preview
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    {HERO_SLIDES.map((pillar, idx) => {
+                      const isActive = idx === activeIndex;
+                      return (
+                        <button
+                          key={pillar.id}
+                          type="button"
+                          onClick={() => setActiveIndex(idx)}
+                          className={`w-full text-left px-3.5 py-2.5 rounded-lg border transition-all flex items-start justify-between gap-3 ${isActive
+                            ? "bg-[#F7D117] text-[#083D6F] border-[#F7D117] shadow-sm"
+                            : "bg-white/5 hover:bg-white/15 text-white border-white/10"
                             }`}
-                        />
-                      </button>
-                    );
-                  })}
+                        >
+                          <div className="min-w-0">
+                            <p className="font-bold text-sm leading-snug">
+                              {pillar.tabLabel}
+                            </p>
+                            <p
+                              className={`text-xs mt-0.5 truncate ${isActive ? "text-[#05294c]" : "text-slate-300"
+                                }`}
+                            >
+                              {pillar.tabSummary}
+                            </p>
+                          </div>
+                          <ArrowRightIcon
+                            className={`w-4 h-4 shrink-0 mt-1 ${isActive ? "text-[#083D6F]" : "text-[#F7D117]"
+                              }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Slider Controls */}
         <button

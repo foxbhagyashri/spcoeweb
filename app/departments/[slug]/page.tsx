@@ -152,14 +152,22 @@ export default async function DepartmentDetailPage({
             <div className="bg-[#f6f7fa] rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm grid lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-4 flex flex-col items-center text-center space-y-3 bg-white rounded-xl p-6 border border-slate-200">
                 <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#F7D117] to-[#e5bf0d] p-1 shadow-lg">
-                  <div className="w-full h-full rounded-full bg-[#083D6F] flex flex-col items-center justify-center text-white">
-                    <span className="font-serif text-3xl font-extrabold text-[#F7D117]">
-                      {dept.hod.initials}
-                    </span>
-                    <span className="text-[10px] uppercase tracking-widest text-slate-300 mt-0.5">
-                      HOD Profile
-                    </span>
-                  </div>
+                  {dept.slug === "mech" ? (
+                    <img
+                      src="/images/hod-mech.jpg"
+                      alt={dept.hod.name}
+                      className="w-full h-full rounded-full object-cover object-top bg-white"
+                    />
+                  ) : (
+                    <div className="w-full h-full rounded-full bg-[#083D6F] flex flex-col items-center justify-center text-white">
+                      <span className="font-serif text-3xl font-extrabold text-[#F7D117]">
+                        {dept.hod.initials}
+                      </span>
+                      <span className="text-[10px] uppercase tracking-widest text-slate-300 mt-0.5">
+                        HOD Profile
+                      </span>
+                    </div>
+                  )}
                 </div>
                 <div>
                   <span className="inline-block px-3 py-0.5 rounded-full bg-[#F7D117] text-[#083D6F] text-[11px] font-extrabold uppercase">

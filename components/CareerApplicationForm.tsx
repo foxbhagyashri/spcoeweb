@@ -3,6 +3,11 @@
 import React, { useState } from "react";
 import { CheckBadgeIcon } from "./Icons";
 import { COLLEGE_INFO } from "@/lib/spcoe-data";
+import {
+  normalizeIndianPhone,
+  submitWebsiteEnquiry,
+  validateIndianPhone,
+} from "@/lib/enquiry";
 
 const POSITIONS = [
   "Assistant Professor",
@@ -44,12 +49,39 @@ export default function CareerApplicationForm() {
     coverNote: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!formData.fullName.trim() || !formData.phone.trim() || !formData.email.trim()) {
+    setErrorMsg(null);
+
+    if (!formData.fullName.trim() || !formData.email.trim()) {
+      setErrorMsg("Please enter your full name and email address.");
       return;
     }
+
+    const phoneError = validateIndianPhone(formData.phone);
+    if (phoneError) {
+      setErrorMsg(phoneError);
+      return;
+    }
+
+    setIsSubmitting(true);
+    const result = await submitWebsiteEnquiry({
+      fullName: formData.fullName,
+      phoneNumber: formData.phone,
+      email: formData.email,
+      program: `Career: ${formData.position} — ${formData.department}`,
+      message: formData.coverNote,
+    });
+    setIsSubmitting(false);
+
+    if (!result.success) {
+      setErrorMsg(result.message);
+      return;
+    }
+
     setSubmitted(true);
   }
 
@@ -103,6 +135,12 @@ export default function CareerApplicationForm() {
             </h3>
           </div>
 
+          {errorMsg && (
+            <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-md px-3.5 py-2.5">
+              {errorMsg}
+            </p>
+          )}
+
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">
@@ -126,12 +164,19 @@ export default function CareerApplicationForm() {
               </label>
               <input
                 type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                pattern="[6-9][0-9]{9}"
                 required
                 value={formData.phone}
-                onChange={(e) =>
-                  setFormData({ ...formData, phone: e.target.value })
-                }
-                placeholder="e.g. 98XXXXXXXX"
+                onChange={(e) => {
+                  setErrorMsg(null);
+                  setFormData({
+                    ...formData,
+                    phone: normalizeIndianPhone(e.target.value),
+                  });
+                }}
+                placeholder="10-digit mobile number"
                 className="w-full rounded-md border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#083D6F]"
               />
             </div>
@@ -269,9 +314,10 @@ export default function CareerApplicationForm() {
 
           <button
             type="submit"
-            className="w-full sm:w-auto px-7 py-3 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] text-[#083D6F] font-bold text-sm shadow-sm transition-colors"
+            disabled={isSubmitting}
+            className="w-full sm:w-auto px-7 py-3 rounded-md bg-[#F7D117] hover:bg-[#e5bf0d] disabled:opacity-60 text-[#083D6F] font-bold text-sm shadow-sm transition-colors"
           >
-            Submit Career Application
+            {isSubmitting ? "Submitting..." : "Submit Career Application"}
           </button>
         </form>
       )}
